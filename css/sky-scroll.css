@@ -1,0 +1,22 @@
+/* Scrolling star field enhancement — keeps the existing night palette and effects. */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.sky .stars {
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 360vh;
+  min-height: 2200px;
+  will-change: transform;
+  background-repeat: repeat;
+}
+.sky .stars-one { opacity: .62; }
+.sky .stars-two { opacity: .38; }
+.sky .stars-three { opacity: .25; }
+@media (prefers-reduced-motion: reduce) {
+  .sky .stars { height: 100%; }
+}

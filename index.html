@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/sky-scroll.css">
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -19,11 +20,10 @@
   <header class="hero">
     <p class="eyebrow">A SMALL COLLECTION OF HEARTFELT WISHES</p>
     <h1>Here's to <span>2027</span></h1>
-    <p class="hero-copy">Starting 2027 with warm wishes, fond memories, and a little something from me to you.</p>
+    <p class="hero-copy">May this new year begin with a little warmth, a lot of love, and wishes meant just for you.</p>
     <div class="hero-rule"><span>✦</span></div>
-    <p class="intro">A little something from me to you, made with care and sent with warm wishes. Find your envelope, enter your password, and discover the words I've saved for you.</p>
+    <p class="intro">Some things are better opened slowly. Find your envelope, enter your password, and see what's waiting inside.</p>
   </header>
-
   <main class="gallery-wrap">
     <div class="gallery-heading">
       <div><p class="eyebrow">THE ENVELOPE GALLERY</p><h2>Made for you</h2></div>
@@ -33,7 +33,6 @@
   </main>
 
   <footer><span>Made with care</span><span class="footer-star">✦</span><span>New Year 2027</span></footer>
-
   <dialog id="password-dialog" class="modal">
     <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close">×</button></form>
     <div class="modal-mark">✉</div>
@@ -47,7 +46,6 @@
       <button class="gold-button" type="submit">Unlock my letter <span>→</span></button>
     </form>
   </dialog>
-
   <section id="letter-view" class="letter-view" hidden>
     <div class="letter-topbar">
       <button id="back-button" class="text-button">← Back to envelopes</button>
@@ -76,8 +74,29 @@
     </div>
     <audio id="letter-audio" preload="none" loop></audio>
   </section>
-
   <script src="js/letters.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    // Stronger scroll parallax: the star field visibly travels upward as the page moves down.
+    (() => {
+      const layers = [...document.querySelectorAll(".stars")];
+      if (!layers.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let queued = false;
+      const updateSky = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          const scroll = window.scrollY || 0;
+          const speeds = [0.24, 0.36, 0.48];
+          layers.forEach((layer, index) => {
+            layer.style.transform = `translate3d(0, ${-scroll * speeds[index]}px, 0)`;
+          });
+          queued = false;
+        });
+      };
+      window.addEventListener("scroll", updateSky, { passive: true });
+      updateSky();
+    })();
+  </script>
 </body>
 </html>
