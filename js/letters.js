@@ -1,12 +1,11 @@
-// Public gallery information only. Do not put private letter messages or passwords here.
 window.LETTERS = [
- {id:"elif",name:"Elif",tagline:"Violet Serenity",accent:"#b69adf",symbol:"✿",theme:"violet",paper:"#f2eafa",ink:"#392b4b",audio:"assets/audio/elif.mp3"},
- {id:"zainab",name:"Zainab",tagline:"Literary Elegance",accent:"#a77a55",symbol:"❦",theme:"literary",paper:"#f2e7d2",ink:"#49372c",audio:"assets/audio/zainab.mp3"},
- {id:"asim",name:"Asim",tagline:"The Vintage Gentleman",accent:"#c1a36d",symbol:"♜",theme:"gentleman",paper:"#eee5d4",ink:"#40372d",audio:"assets/audio/asim.mp3"},
- {id:"tahir",name:"Tahir",tagline:"Midnight Drive",accent:"#a5b2c6",symbol:"◆",theme:"midnight",paper:"#e8e9ed",ink:"#252c39",audio:"assets/audio/tahir.mp3"},
- {id:"hassan",name:"Hassan",tagline:"Nordic Horizons",accent:"#8fb9d1",symbol:"✦",theme:"nordic",paper:"#edf3f5",ink:"#293d4b",audio:"assets/audio/hassan.mp3"},
- {id:"umar",name:"Umar",tagline:"The Explorer's Journal",accent:"#c9a76e",symbol:"⌘",theme:"explorer",paper:"#efe7d5",ink:"#443c30",audio:"assets/audio/umar.mp3"},
- {id:"rabia",name:"Rabia",tagline:"Desi Vintage",accent:"#c58f78",symbol:"❀",theme:"desi",paper:"#f0e2d2",ink:"#533c32",audio:"assets/audio/rabia.mp3"},
- {id:"adil",name:"Adil",tagline:"The Final Chapter",accent:"#b58b9f",symbol:"✧",theme:"cinematic",paper:"#e9e5e8",ink:"#382f3b",audio:"assets/audio/adil.mp3"},
- {id:"huzaifa",name:"Huzaifa",tagline:"The Art House",accent:"#85b8a7",symbol:"✒",theme:"art",paper:"#f0eee4",ink:"#34443d",audio:"assets/audio/huzaifa.mp3"}
+{id:"elif",name:"Elif",theme:"Violet Serenity",themeClass:"theme-violet",description:"Violet flowers · butterflies · serenity",audio:"assets/audio/elif.mp3",file:"encrypted-letters/elif.json"},
+{id:"zainab",name:"Zainab",theme:"Literary Elegance",themeClass:"theme-literary",description:"Books · parchment · pressed flowers",audio:"assets/audio/zainab.mp3",file:"encrypted-letters/zainab.json"},
+{id:"asim",name:"Asim",theme:"The Vintage Gentleman",themeClass:"theme-vintage",description:"Tailored · timeless · understated",audio:"assets/audio/asim.mp3",file:"encrypted-letters/asim.json"},
+{id:"tahir",name:"Tahir",theme:"Midnight Drive",themeClass:"theme-drive",description:"Night roads · headlights · motion",audio:"assets/audio/tahir.mp3",file:"encrypted-letters/tahir.json"},
+{id:"hassan",name:"Hassan",theme:"Nordic Horizons",themeClass:"theme-nordic",description:"Northern lights · new horizons",audio:"assets/audio/hassan.mp3",file:"encrypted-letters/hassan.json"},
+{id:"umar",name:"Umar",theme:"The Explorer’s Journal",themeClass:"theme-explorer",description:"Maps · cameras · discoveries",audio:"assets/audio/umar.mp3",file:"encrypted-letters/umar.json"},
+{id:"rabia",name:"Rabia",theme:"Desi Vintage",themeClass:"theme-desi",description:"Old Lahore · warm vintage florals",audio:"assets/audio/rabia.mp3",file:"encrypted-letters/rabia.json"},
+{id:"adil",name:"Adil",theme:"The Final Chapter",themeClass:"theme-final",description:"Cinematic skies · a new beginning",audio:"assets/audio/adil.mp3",file:"encrypted-letters/adil.json"},
+{id:"huzaifa",name:"Huzaifa",theme:"The Art House",themeClass:"theme-art",description:"Colour · ink · creative expression",audio:"assets/audio/huzaifa.mp3",file:"encrypted-letters/huzaifa.json"}
 ];

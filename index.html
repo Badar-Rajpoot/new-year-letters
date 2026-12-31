@@ -1,102 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101426">
-  <meta name="description" content="A collection of little New Year letters for 2027.">
-  <title>A Little Something for 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/sky-scroll.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426"><meta name="description" content="A little collection of New Year letters for 2027.">
+<title>A Little Something for 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/sky-scroll.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="stars stars-one"></div><div class="stars stars-two"></div><div class="stars stars-three"></div><div class="glow glow-one"></div><div class="glow glow-two"></div>
-    <canvas id="fireworks"></canvas>
-  </div>
-  <header class="hero">
-    <p class="eyebrow">A SMALL COLLECTION OF HEARTFELT WISHES</p>
-    <h1>Here's to <span>2027</span></h1>
-    <p class="hero-copy">May this new year begin with a little warmth, a lot of love, and wishes meant just for you.</p>
-    <div class="hero-rule"><span>✦</span></div>
-    <p class="intro">Some things are better opened slowly. Find your envelope, enter your password, and see what's waiting inside.</p>
-  </header>
-  <main class="gallery-wrap">
-    <div class="gallery-heading">
-      <div><p class="eyebrow">THE ENVELOPE GALLERY</p><h2>Made for you</h2></div>
-      <span class="gallery-count">2027 <i>✦</i></span>
-    </div>
-    <section class="gallery" id="gallery" aria-label="Personal New Year letters"></section>
-  </main>
+<div class="sky" aria-hidden="true"><div class="stars stars-one"></div><div class="stars stars-two"></div><div class="stars stars-three"></div><div class="glow glow-one"></div><div class="glow glow-two"></div><canvas id="fireworks"></canvas></div>
+<header class="hero">
+ <div class="signature">A little something, with love <span>— Badr</span></div>
+ <p class="eyebrow">A SMALL COLLECTION OF HEARTFELT WISHES</p>
+ <h1>Here's to <span>2027</span></h1>
+ <p class="hero-copy">May this new year begin with a little warmth, a lot of love, and wishes meant just for you.</p>
+ <div class="hero-rule"><span>✦</span></div>
+ <p class="intro">Some things are better opened slowly. Find your envelope, enter your password, and see what's waiting inside.</p>
+</header>
+<main class="gallery-wrap" id="home-view">
+ <div class="gallery-heading"><div><p class="eyebrow">THE ENVELOPE GALLERY</p><h2>Made for you</h2></div><span class="gallery-count">2027 <i>✦</i></span></div>
+ <section class="gallery" id="gallery" aria-label="Personal New Year letters"></section>
+ <button class="create-card" id="create-open"><span class="plus">＋</span><span><b>Create a Letter</b><small>Make another little something</small></span><span class="arrow">↗</span></button>
+ <p class="local-note">Your own creations are saved in this browser. To publish a new letter for everyone, export its encrypted file and add it to the website repository.</p>
+</main>
+<footer><span>A little something, with love — Badr</span><span class="footer-star">✦</span><span>New Year 2027</span></footer>
 
-  <footer><span>Made with care</span><span class="footer-star">✦</span><span>New Year 2027</span></footer>
-  <dialog id="password-dialog" class="modal">
-    <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close">×</button></form>
-    <div class="modal-mark">✉</div>
-    <p class="eyebrow">A LETTER IS WAITING</p>
-    <h2 id="password-title">Your envelope</h2>
-    <p class="modal-copy">This letter has been sealed especially for you. Enter your password to open it.</p>
-    <form id="password-form">
-      <label for="password-input">Your password</label>
-      <input id="password-input" type="password" autocomplete="off" required placeholder="Enter your password">
-      <p class="error" id="password-error" role="alert"></p>
-      <button class="gold-button" type="submit">Unlock my letter <span>→</span></button>
-    </form>
-  </dialog>
-  <section id="letter-view" class="letter-view" hidden>
-    <div class="letter-topbar">
-      <button id="back-button" class="text-button">← Back to envelopes</button>
-      <div class="audio-controls">
-        <span id="music-status">♪ Music</span>
-        <button id="music-toggle" class="icon-button" aria-label="Pause music">Ⅱ</button>
-      </div>
-    </div>
-    <div id="letter-scene" class="letter-scene">
-      <div id="theme-effects" class="theme-effects" aria-hidden="true"></div>
-      <div class="letter-shell">
-        <div class="letter-ribbon">A NEW YEAR LETTER</div>
-        <article class="paper" id="paper">
-          <div class="paper-top">✦ &nbsp; 2027 &nbsp; ✦</div>
-          <p class="letter-kicker">A LITTLE NOTE FOR</p>
-          <h1 id="recipient-name">Friend</h1>
-          <div class="paper-divider">❦</div>
-          <div id="letter-message" class="letter-message"></div>
-          <div class="letter-signoff" id="letter-signoff"></div>
-          <div class="paper-bottom">HAPPY NEW YEAR · 2027</div>
-        </article>
-      </div>
-      <div id="finale" class="finale" hidden>
-        <p>HERE'S TO EVERYTHING AHEAD</p><h2>Happy New Year <span>2027</span></h2><div class="finale-spark">✦ ✧ ✦</div>
-      </div>
-    </div>
-    <audio id="letter-audio" preload="none" loop></audio>
-  </section>
-  <script src="js/letters.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-    // Stronger scroll parallax: the star field visibly travels upward as the page moves down.
-    (() => {
-      const layers = [...document.querySelectorAll(".stars")];
-      if (!layers.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      let queued = false;
-      const updateSky = () => {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => {
-          const scroll = window.scrollY || 0;
-          const speeds = [0.24, 0.36, 0.48];
-          layers.forEach((layer, index) => {
-            layer.style.transform = `translate3d(0, ${-scroll * speeds[index]}px, 0)`;
-          });
-          queued = false;
-        });
-      };
-      window.addEventListener("scroll", updateSky, { passive: true });
-      updateSky();
-    })();
-  </script>
-</body>
-</html>
+<dialog id="password-dialog" class="modal">
+ <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+ <div class="modal-mark">✉</div><p class="eyebrow">A LETTER IS WAITING</p><h2 id="password-title">Your envelope</h2>
+ <p class="modal-copy">This letter has been sealed especially for you. Enter your password to open it.</p>
+ <form id="password-form"><label for="password-input">Your password</label><input id="password-input" type="password" autocomplete="current-password" required placeholder="Enter your password"><p class="error" id="password-error" role="alert"></p><button class="gold-button" type="submit">Unlock my letter <span>→</span></button></form>
+</dialog>
+
+<section id="letter-view" class="letter-view" hidden>
+ <div class="letter-topbar"><button id="back-button" class="text-button">← Back to envelopes</button><div class="audio-controls"><span id="music-status">♪ Music</span><button id="music-toggle" class="icon-button" aria-label="Play music">▶</button></div></div>
+ <div id="letter-scene" class="letter-scene"><div id="theme-effects" class="theme-effects" aria-hidden="true"></div>
+  <div class="letter-shell"><div class="letter-ribbon">A NEW YEAR LETTER</div>
+   <article class="paper" id="paper"><div class="paper-top">✦ &nbsp; 2027 &nbsp; ✦</div><p class="letter-kicker">A LITTLE NOTE FOR</p><h1 id="recipient-name">Friend</h1><div class="paper-divider">❦</div><div id="letter-message" class="letter-message"></div><div class="letter-signoff" id="letter-signoff"></div><div class="paper-bottom">HAPPY NEW YEAR · 2027</div></article>
+  </div>
+  <div id="finale" class="finale" hidden><p>HERE'S TO EVERYTHING AHEAD</p><h2>Happy New Year <span>2027</span></h2><div class="finale-spark">✦ ✧ ✦</div></div>
+ </div>
+ <div class="letter-actions"><p>Keep a little piece of this moment.</p><div class="action-row"><button id="download-letter" class="outline-button">↓ Download keepsake</button><button id="share-letter" class="outline-button">↗ Share</button><button id="copy-link" class="outline-button">⧉ Copy link</button><button id="story-card" class="outline-button">▧ Story card</button></div><p class="action-hint" id="share-status"></p></div>
+ <audio id="letter-audio" preload="none" loop></audio>
+</section>
+
+<dialog id="creator-dialog" class="creator-modal">
+ <div class="creator-head"><div><p class="eyebrow">THE LITTLE LETTER WORKSHOP</p><h2 id="creator-title">Create a letter</h2></div><button class="icon-button" id="creator-close" aria-label="Close">×</button></div>
+ <div class="creator-grid">
+  <form id="creator-form" class="creator-form">
+   <label>Recipient name<input id="c-name" required maxlength="50" placeholder="Who is this for?"></label>
+   <label>Letter title<input id="c-title" maxlength="70" placeholder="A little note for you"></label>
+   <label>Your letter<textarea id="c-body" required rows="9" placeholder="Write your message here. Separate paragraphs with a blank line."></textarea></label>
+   <label>Sign-off<input id="c-signoff" maxlength="100" placeholder="With love, Badr"></label>
+   <div class="two-fields"><label>Password<input id="c-password" type="password" required minlength="8" placeholder="At least 8 characters"></label><label>Theme<select id="c-theme"></select></label></div>
+   <label class="checkline"><input id="c-custom" type="checkbox"> Add this as a new envelope in this browser</label>
+   <div class="creator-buttons"><button type="button" class="outline-button" id="preview-letter">Preview</button><button type="submit" class="gold-button">Encrypt & save</button></div>
+   <p class="creator-hint">Letters are encrypted in your browser before saving. Your password is never stored. Local creations stay on this device until exported and published.</p>
+  </form>
+  <aside class="creator-side"><div class="preview-envelope"><span>✉</span><small>YOUR PREVIEW</small><b id="preview-name">A new letter</b><i id="preview-theme">Violet Serenity</i></div><div class="saved-panel"><h3>Your saved creations</h3><div id="saved-list"></div></div></aside>
+ </div>
+</dialog>
+<dialog id="preview-dialog" class="preview-modal"><form method="dialog" class="modal-close-form"><button class="icon-button">×</button></form><div id="preview-content"></div></dialog>
+<script src="js/letters.js"></script><script src="js/main.js"></script>
+<script>
+(()=>{const layers=[...document.querySelectorAll(".stars")];if(!layers.length||matchMedia("(prefers-reduced-motion: reduce)").matches)return;let queued=false;const update=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{const y=scrollY||0;[.24,.36,.48].forEach((v,i)=>layers[i].style.transform=`translate3d(0,${-y*v}px,0)`);queued=false})};addEventListener("scroll",update,{passive:true});update()})();
+</script>
+</body></html>

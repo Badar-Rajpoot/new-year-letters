@@ -1,114 +1,48 @@
-(() => {
- const $ = s => document.querySelector(s);
- const gallery=$("#gallery"), dialog=$("#password-dialog"), form=$("#password-form");
- const passwordInput=$("#password-input"), error=$("#password-error");
- let selected=null, audio=$("#letter-audio"), currentTheme=null, effectTimer=null;
-
- const safeText = (s) => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- window.LETTERS.forEach(person=>{
-   const card=document.createElement("button");
-   card.className="envelope-card"; card.type="button";
-   card.style.setProperty("--accent",person.accent);
-   card.innerHTML=`<div class="envelope-art"><div class="envelope-shape"></div><div class="seal">${person.symbol}</div></div><div class="envelope-name">${safeText(person.name)}</div><div class="envelope-meta">${safeText(person.tagline)}</div><span class="lock-mark">⌑ &nbsp; SEALED</span>`;
-   card.addEventListener("click",()=>openPassword(person));
-   gallery.appendChild(card);
- });
- function openPassword(person){selected=person;$("#password-title").textContent=`A letter for ${person.name}`;error.textContent="";passwordInput.value="";dialog.showModal();setTimeout(()=>passwordInput.focus(),100);}
- form.addEventListener("submit",async e=>{
-   e.preventDefault(); if(!selected)return;
-   const password=passwordInput.value;
-   if(!password.trim()){error.textContent="Please enter your password.";return;}
-   error.textContent="Opening your envelope…";
-   try{
-     const response=await fetch(`encrypted-letters/${selected.id}.json`,{cache:"no-store"});
-     if(!response.ok) throw new Error("This letter has not been prepared yet.");
-     const encrypted=await response.json();
-     const payload=await decryptLetter(encrypted,password);
-     dialog.close(); showLetter(selected,payload);
-   }catch(err){error.textContent=err.message==="Incorrect password or damaged letter."?err.message:"That password didn't unlock this letter. Please check it and try again.";}
- });
- async function decryptLetter(record,password){
-   try{
-     if(record.version!==1||!record.salt||!record.iv||!record.ciphertext)throw new Error();
-     const enc=new TextEncoder(), salt=Uint8Array.from(atob(record.salt),c=>c.charCodeAt(0)), iv=Uint8Array.from(atob(record.iv),c=>c.charCodeAt(0)), data=Uint8Array.from(atob(record.ciphertext),c=>c.charCodeAt(0));
-     const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
-     const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);
-     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
-     return JSON.parse(new TextDecoder().decode(plain));
-   }catch(e){throw new Error("Incorrect password or damaged letter.");}
- }
- function showLetter(person,payload){
-   currentTheme=person; document.body.classList.add("reading");
-   $("#letter-view").hidden=false; $("#recipient-name").textContent=payload.heading||person.name;
-   $("#letter-signoff").textContent=payload.signoff||"Wishing you a wonderful 2027.";
-   $("#letter-message").innerHTML="";
-   $("#finale").hidden=true;
-   const scene=$("#letter-scene");scene.style.setProperty("--accent",person.accent);scene.style.setProperty("--paper",person.paper);scene.style.setProperty("--paper-ink",person.ink);
-   scene.dataset.theme=person.theme;
-   const paragraphs=Array.isArray(payload.paragraphs)?payload.paragraphs:[];
-   paragraphs.forEach((text,i)=>{const p=document.createElement("p");p.textContent=text; p.style.animationDelay=`${i*2.2}s`;$("#letter-message").appendChild(p);});
-   const finaleDelay=Math.max(2500,paragraphs.length*2200+1600);
-   setTimeout(()=>{$("#finale").hidden=false;launchFinale(person);},finaleDelay);
-   startEffects(person);
-   audio.pause();audio.currentTime=0;audio.src=person.audio;
-   audio.volume=.35;
-   // The submit action follows the password form interaction, which satisfies browser gesture policy in most browsers.
-   audio.play().then(()=>$("#music-status").textContent="♪ Playing").catch(()=>$("#music-status").textContent="♪ Tap play");
- }
- function startEffects(person){
-   const layer=$("#theme-effects");layer.innerHTML="";
-   const sets={
-    violet:["🦋","✿","❀","🍃","✧"],literary:["✦","❦","✧","✽"],gentleman:["✦","❧","✧"],midnight:["✦","◆","✧"],nordic:["❄","✦","✧"],explorer:["✧","✦","⌖"],desi:["✿","❀","✦"],cinematic:["✧","✦","⋆"],art:["✦","✒","✧","✿"]
-   };
-   const symbols=sets[person.theme]||["✦"];
-   if(effectTimer)clearInterval(effectTimer);
-   effectTimer=setInterval(()=>{
-     const el=document.createElement("span");el.className="effect";
-     const symbol=symbols[Math.floor(Math.random()*symbols.length)];el.textContent=symbol;
-     el.classList.add(person.theme==="violet"?"butterfly":person.theme==="art"?"brush":person.theme==="literary"||person.theme==="desi"?"petal":"star");
-     el.style.left=Math.random()*96+"%";el.style.top="-35px";el.style.animationDuration=(7+Math.random()*8)+"s";el.style.fontSize=(12+Math.random()*18)+"px";
-     layer.appendChild(el);setTimeout(()=>el.remove(),16000);
-   },person.theme==="violet"?650:1000);
- }
- function launchFinale(person){
-   const layer=$("#theme-effects");
-   for(let i=0;i<22;i++){const s=document.createElement("span");s.className="effect star";s.textContent="✦";s.style.left=(5+Math.random()*90)+"%";s.style.top=(15+Math.random()*65)+"%";s.style.animationDuration=(2+Math.random()*3)+"s";layer.appendChild(s);setTimeout(()=>s.remove(),5000);}
- }
- $("#music-toggle").addEventListener("click",()=>{if(audio.paused){audio.play().then(()=>$("#music-status").textContent="♪ Playing").catch(()=>{});}else{audio.pause();$("#music-status").textContent="♪ Paused";}});
- $("#back-button").addEventListener("click",()=>{audio.pause();audio.removeAttribute("src");audio.load();if(effectTimer)clearInterval(effectTimer);$("#letter-view").hidden=true;$("#theme-effects").innerHTML="";});
- // Small canvas fireworks on the gallery landing page.
- const canvas=$("#fireworks"),ctx=canvas.getContext("2d");let particles=[];
- function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
- addEventListener("resize",resize);resize();
- // Give the fixed night sky a gentle upward drift as the visitor scrolls.
- const starLayers=[...document.querySelectorAll(".stars")];
- let scrollFrame=0;
- function moveStarsWithScroll(){
-   if(scrollFrame)return;
-   scrollFrame=requestAnimationFrame(()=>{
-     const y=window.scrollY||0;
-     starLayers.forEach((layer,i)=>{layer.style.transform=`translate3d(0,${-y*(.055+i*.035)}px,0)`;});
-     scrollFrame=0;
-   });
- }
- addEventListener("scroll",moveStarsWithScroll,{passive:true});
- moveStarsWithScroll();
- // Occasional shooting stars add movement without competing with the fireworks.
- const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function makeShootingStar(){
-   if(reducedMotion||document.hidden)return;
-   const star=document.createElement("span");
-   star.className="shooting-star";
-   star.style.left=(48+Math.random()*55)+"%";
-   star.style.top=(5+Math.random()*42)+"%";
-   document.querySelector(".sky").appendChild(star);
-   star.addEventListener("animationend",()=>star.remove(),{once:true});
- }
- if(!reducedMotion){
-   setTimeout(makeShootingStar,2600);
-   setInterval(makeShootingStar,8500);
- }
- function burst(){const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.08+Math.random()*.42),hue=38+Math.random()*35;for(let i=0;i<30;i++){const a=Math.PI*2*i/30,v=1+Math.random()*2;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*25,hue});}}
- setInterval(burst,2100);
- function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.life--;ctx.globalAlpha=Math.max(0,p.life/75);ctx.fillStyle=`hsl(${p.hue},75%,75%)`;ctx.fillRect(p.x,p.y,2,2);});ctx.globalAlpha=1;requestAnimationFrame(draw);}draw();
+(()=>{"use strict";
+const $=s=>document.querySelector(s), enc=new TextEncoder(), dec=new TextDecoder();
+const gallery=$("#gallery"), pwDialog=$("#password-dialog"), creator=$("#creator-dialog"), previewDialog=$("#preview-dialog");
+const localKey="new-year-2027-local-letters-v1";let active=null, editingId=null, currentLetter=null, localLetters=loadLocal();
+const themes=window.LETTERS;
+function loadLocal(){try{return JSON.parse(localStorage.getItem(localKey)||"[]")}catch{return []}}
+function saveLocal(){localStorage.setItem(localKey,JSON.stringify(localLetters))}
+function slug(s){return s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"new-letter"}
+function allLetters(){return [...themes,...localLetters.map(x=>({...x,local:true}))]}
+function renderGallery(){gallery.innerHTML="";allLetters().forEach(item=>{const b=document.createElement("button");b.className="envelope-card";b.type="button";b.innerHTML=`<span class="card-lock">✦ SEALED</span><div class="env-icon">✉</div><h3></h3><p></p>`;b.querySelector("h3").textContent=item.name;b.querySelector("p").textContent=item.theme;b.addEventListener("click",()=>openPassword(item));gallery.append(b)})}
+function openPassword(item){active=item;$("#password-title").textContent=item.name+"'s envelope";$("#password-error").textContent="";$("#password-input").value="";pwDialog.showModal();setTimeout(()=>$("#password-input").focus(),80)}
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(password,salt){const base=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function decrypt(obj,password){const key=await derive(password,un64(obj.salt));const clear=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(obj.iv)},key,un64(obj.ciphertext));return JSON.parse(dec.decode(clear))}
+async function encrypt(data,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await derive(password,salt);const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data)));return {version:1,algorithm:"AES-256-GCM",kdf:"PBKDF2-SHA256",iterations:310000,salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)}}
+async function getEncrypted(item){if(item.local)return item.encrypted;const res=await fetch(item.file,{cache:"no-store"});if(!res.ok)throw Error("This envelope has not been published yet. The encrypted letter file is missing.");return res.json()}
+$("#password-form").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;btn.textContent="Opening…";try{const obj=await getEncrypted(active);const data=await decrypt(obj,$("#password-input").value);pwDialog.close();showLetter(active,data)}catch(err){$("#password-error").textContent="That password didn't unlock this letter. Please try again.";console.warn(err)}finally{btn.disabled=false;btn.innerHTML='Unlock my letter <span>→</span>'}});
+function safeParagraphs(text){return text.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)}
+function showLetter(meta,data){currentLetter={meta,data};$("#home-view").hidden=true;document.querySelector("footer").hidden=true;$("#letter-view").hidden=false;const scene=$("#letter-scene");scene.className="letter-scene "+(meta.themeClass||"");$("#recipient-name").textContent=data.title||meta.name;$("#letter-message").innerHTML="";safeParagraphs(data.body).forEach((p,i)=>{const el=document.createElement("p");el.textContent=p;el.style.animationDelay=(i*.45)+"s";$("#letter-message").append(el)});$("#letter-signoff").textContent=data.signoff||"With love,\nBadr";$("#finale").hidden=false;$("#share-status").textContent="";
+const audio=$("#letter-audio");audio.pause();audio.removeAttribute("src");if(meta.audio){audio.src=meta.audio;audio.volume=.45;audio.play().then(()=>setMusic(true)).catch(()=>setMusic(false))}else setMusic(false);
+const params=new URLSearchParams(location.search);if(params.get("letter")!==meta.id){history.replaceState({}, "", location.pathname+"?letter="+encodeURIComponent(meta.id))}
+}
+function setMusic(on){$("#music-status").textContent=on?"♪ Music playing":"♪ Music paused";$("#music-toggle").textContent=on?"Ⅱ":"▶";$("#music-toggle").setAttribute("aria-label",on?"Pause music":"Play music")}
+$("#music-toggle").addEventListener("click",()=>{const a=$("#letter-audio");if(a.paused)a.play().then(()=>setMusic(true)).catch(()=>setMusic(false));else{a.pause();setMusic(false)}});
+$("#back-button").addEventListener("click",()=>{const a=$("#letter-audio");a.pause();$("#letter-view").hidden=true;$("#home-view").hidden=false;document.querySelector("footer").hidden=false;history.replaceState({}, "",location.pathname);currentLetter=null});
+function standaloneHtml(meta,data){const paragraphs=safeParagraphs(data.body).map((p,i)=>`<p style="animation-delay:${i*.35}s">${escapeHtml(p)}</p>`).join("");return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(data.title||meta.name)} — A New Year Letter</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse,#272b4a,#101426);padding:30px 15px;color:#332d29;font-family:Georgia,serif}.paper{max-width:760px;margin:35px auto;background:linear-gradient(135deg,#f8f0df,#eee2c9);padding:clamp(25px,7vw,70px);box-shadow:0 25px 80px #0008;position:relative}.paper:before{content:"";position:absolute;inset:10px;border:1px solid #b69c6c66;pointer-events:none}.top,.bottom{text-align:center;color:#987c4c;letter-spacing:.2em;font-size:11px}.kicker{text-align:center;font:10px Arial;letter-spacing:.2em;margin-top:35px;color:#987c4c}.paper h1{text-align:center;font:600 clamp(34px,6vw,52px) "Playfair Display",Georgia}.message{font:20px/1.85 "Cormorant Garamond",Georgia}.message p{opacity:0;transform:translateY(8px);animation:in .7s forwards}.message p:first-child:first-letter{float:left;font:55px Georgia;color:#987c4c;padding:7px 8px 0 0}.sign{text-align:right;white-space:pre-line;font:italic 21px "Cormorant Garamond",Georgia;margin-top:30px;color:#725b3e}.bottom{margin-top:45px}@keyframes in{to{opacity:1;transform:none}}@media print{body{background:white;padding:0}.paper{box-shadow:none;margin:0;max-width:none}}</style></head><body><article class="paper"><div class="top">✦ &nbsp; 2027 &nbsp; ✦</div><p class="kicker">A LITTLE NOTE FOR</p><h1>${escapeHtml(data.title||meta.name)}</h1><div class="message">${paragraphs}</div><div class="sign">${escapeHtml(data.signoff||"With love,\\nBadr")}</div><div class="bottom">HAPPY NEW YEAR · 2027</div></article></body></html>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$("#download-letter").addEventListener("click",()=>{if(!currentLetter)return;download(slug(currentLetter.meta.name)+"-new-year-letter-2027.html",standaloneHtml(currentLetter.meta,currentLetter.data),"text/html")});
+function shareUrl(){return location.origin+location.pathname+"?letter="+encodeURIComponent(currentLetter.meta.id)}
+$("#copy-link").addEventListener("click",async()=>{if(!currentLetter)return;try{await navigator.clipboard.writeText(shareUrl());$("#share-status").textContent="Link copied. The recipient will still need their password."}catch{$("#share-status").textContent=shareUrl()}});
+$("#share-letter").addEventListener("click",async()=>{if(!currentLetter)return;const url=shareUrl(),text="A little New Year letter is waiting for you.";if(navigator.share){try{await navigator.share({title:"A New Year letter",text,url});$("#share-status").textContent="Share sheet opened."}catch{}}else{try{await navigator.clipboard.writeText(url);$("#share-status").textContent="Link copied. The recipient will still need their password."}catch{$("#share-status").textContent=url}}});
+$("#story-card").addEventListener("click",()=>{if(!currentLetter)return;const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,"#242743");g.addColorStop(1,"#0d1121");x.fillStyle=g;x.fillRect(0,0,1080,1920);for(let i=0;i<110;i++){x.fillStyle="rgba(255,255,255,"+(Math.random()*.55)+")";x.beginPath();x.arc(Math.random()*1080,Math.random()*1920,Math.random()*2+1,0,Math.PI*2);x.fill()}x.strokeStyle="#c9ad72";x.lineWidth=2;x.strokeRect(72,100,936,1720);x.textAlign="center";x.fillStyle="#d9bd83";x.font="28px Georgia";x.fillText("A LITTLE SOMETHING, WITH LOVE",540,330);x.fillStyle="#f6f0e5";x.font="64px Georgia";x.fillText(currentLetter.meta.name,540,680);x.font="36px Georgia";x.fillStyle="#d8c8a7";x.fillText("A New Year letter for 2027",540,770);const excerpt=safeParagraphs(currentLetter.data.body)[0]||"";wrapCanvas(x,excerpt.slice(0,190),540,970,760,52);x.fillStyle="#d9bd83";x.font="30px Georgia";x.fillText("— Badr",540,1470);x.font="22px Arial";x.fillStyle="#aeb0c3";x.fillText("Open your envelope",540,1580);x.fillText("Password protected · "+location.host,540,1640);c.toBlob(blob=>{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=slug(currentLetter.meta.name)+"-story-2027.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$("#share-status").textContent="Your 1080 × 1920 Story card is ready."},"image/png")});
+function wrapCanvas(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(/\s+/);let line="",lines=[];ctx.font="38px Georgia";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,5).forEach((l,i)=>{ctx.fillStyle="#eee6d7";ctx.fillText(l,x,y+i*lineHeight)})}
+const themeOptions=themes.map(t=>({id:t.id,label:t.theme,themeClass:t.themeClass}));$("#c-theme").innerHTML=themeOptions.map(t=>`<option value="${t.id}">${t.label}</option>`).join("");
+function formData(){return {name:$("#c-name").value.trim(),title:$("#c-title").value.trim(),body:$("#c-body").value.trim(),signoff:$("#c-signoff").value.trim()||"With love,\nBadr",password:$("#c-password").value}}
+function selectedTheme(){return themes.find(t=>t.id===$("#c-theme").value)||themes[0]}
+function updatePreview(){const d=formData();$("#preview-name").textContent=d.name||"A new letter";$("#preview-theme").textContent=selectedTheme().theme}
+["#c-name","#c-title","#c-body","#c-signoff","#c-theme"].forEach(s=>$(s).addEventListener("input",updatePreview));
+$("#create-open").addEventListener("click",()=>{editingId=null;$("#creator-title").textContent="Create a letter";$("#creator-form").reset();$("#c-theme").value="elif";updatePreview();renderSaved();creator.showModal()});
+$("#creator-close").addEventListener("click",()=>creator.close());
+$("#preview-letter").addEventListener("click",()=>{const d=formData(),m=selectedTheme();if(!d.name||!d.body){alert("Add a recipient name and letter first.");return}$("#preview-content").innerHTML=`<article class="paper ${m.themeClass}"><div class="paper-top">✦ &nbsp; 2027 &nbsp; ✦</div><p class="letter-kicker">A LITTLE NOTE FOR</p><h1>${escapeHtml(d.title||d.name)}</h1><div class="paper-divider">❦</div><div class="letter-message">${safeParagraphs(d.body).map(p=>`<p>${escapeHtml(p)}</p>`).join("")}</div><div class="letter-signoff">${escapeHtml(d.signoff)}</div><div class="paper-bottom">HAPPY NEW YEAR · 2027</div></article>`;previewDialog.showModal()});
+$("#creator-form").addEventListener("submit",async e=>{e.preventDefault();const d=formData();if(d.password.length<8){alert("Please use a password with at least 8 characters.");return}const t=selectedTheme(),id=editingId||slug(d.name)+"-"+Date.now().toString(36);try{const encrypted=await encrypt({title:d.title,body:d.body,signoff:d.signoff},d.password);const item={id,name:d.name,theme:t.theme,themeClass:t.themeClass,audio:"",local:true,encrypted,updated:new Date().toISOString()};const i=localLetters.findIndex(x=>x.id===id);if(i>=0)localLetters[i]=item;else localLetters.push(item);saveLocal();renderGallery();renderSaved();creator.close();alert("Your letter has been encrypted and saved in this browser. Export it from the saved creations list to publish it.");}catch(err){console.error(err);alert("Could not save this letter in this browser.")}});
+function renderSaved(){const box=$("#saved-list");box.innerHTML="";if(!localLetters.length){box.textContent="No saved creations yet.";return}localLetters.forEach(item=>{const row=document.createElement("div");row.className="saved-item";const name=document.createElement("span");name.textContent=item.name+" · "+item.theme;row.append(name);const exp=document.createElement("button");exp.className="outline-button";exp.textContent="Export";exp.onclick=()=>download(item.id+".json",JSON.stringify(item.encrypted,null,2),"application/json");const edit=document.createElement("button");edit.className="outline-button";edit.textContent="Delete";edit.onclick=()=>{if(confirm("Delete this saved letter from this browser? This cannot be undone.")){localLetters=localLetters.filter(x=>x.id!==item.id);saveLocal();renderGallery();renderSaved()}};row.append(exp,edit);box.append(row)})}
+renderGallery();
+const requested=new URLSearchParams(location.search).get("letter");if(requested){const item=allLetters().find(x=>x.id===requested);if(item)setTimeout(()=>openPassword(item),250)}
 })();
