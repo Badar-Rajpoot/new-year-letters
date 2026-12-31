@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="A collection of little New Year letters for 2027.">
+  <title>A Little Something for 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div><div class="glow glow-one"></div><div class="glow glow-two"></div>
+    <canvas id="fireworks"></canvas>
+  </div>
+  <header class="hero">
+    <p class="eyebrow">A SMALL COLLECTION OF BIG WISHES</p>
+    <h1>Here's to <span>2027</span></h1>
+    <p class="hero-copy">Nine letters. Nine little worlds. One new beginning.</p>
+    <div class="hero-rule"><span>✦</span></div>
+    <p class="intro">Some things are better opened slowly. Find your envelope, enter your password, and see what's waiting inside.</p>
+  </header>
+
+  <main class="gallery-wrap">
+    <div class="gallery-heading">
+      <div><p class="eyebrow">THE ENVELOPE GALLERY</p><h2>Made for you</h2></div>
+      <span class="gallery-count">2027 <i>✦</i></span>
+    </div>
+    <section class="gallery" id="gallery" aria-label="Personal New Year letters"></section>
+  </main>
+
+  <footer><span>Made with care</span><span class="footer-star">✦</span><span>New Year 2027</span></footer>
+
+  <dialog id="password-dialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+    <div class="modal-mark">✉</div>
+    <p class="eyebrow">A LETTER IS WAITING</p>
+    <h2 id="password-title">Your envelope</h2>
+    <p class="modal-copy">This letter has been sealed especially for you. Enter your password to open it.</p>
+    <form id="password-form">
+      <label for="password-input">Your password</label>
+      <input id="password-input" type="password" autocomplete="off" required placeholder="Enter your password">
+      <p class="error" id="password-error" role="alert"></p>
+      <button class="gold-button" type="submit">Unlock my letter <span>→</span></button>
+    </form>
+  </dialog>
+
+  <section id="letter-view" class="letter-view" hidden>
+    <div class="letter-topbar">
+      <button id="back-button" class="text-button">← Back to envelopes</button>
+      <div class="audio-controls">
+        <span id="music-status">♪ Music</span>
+        <button id="music-toggle" class="icon-button" aria-label="Pause music">Ⅱ</button>
+      </div>
+    </div>
+    <div id="letter-scene" class="letter-scene">
+      <div id="theme-effects" class="theme-effects" aria-hidden="true"></div>
+      <div class="letter-shell">
+        <div class="letter-ribbon">A NEW YEAR LETTER</div>
+        <article class="paper" id="paper">
+          <div class="paper-top">✦ &nbsp; 2027 &nbsp; ✦</div>
+          <p class="letter-kicker">A LITTLE NOTE FOR</p>
+          <h1 id="recipient-name">Friend</h1>
+          <div class="paper-divider">❦</div>
+          <div id="letter-message" class="letter-message"></div>
+          <div class="letter-signoff" id="letter-signoff"></div>
+          <div class="paper-bottom">HAPPY NEW YEAR · 2027</div>
+        </article>
+      </div>
+      <div id="finale" class="finale" hidden>
+        <p>HERE'S TO EVERYTHING AHEAD</p><h2>Happy New Year <span>2027</span></h2><div class="finale-spark">✦ ✧ ✦</div>
+      </div>
+    </div>
+    <audio id="letter-audio" preload="none" loop></audio>
+  </section>
+
+  <script src="js/letters.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
