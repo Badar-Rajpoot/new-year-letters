@@ -80,6 +80,34 @@
  const canvas=$("#fireworks"),ctx=canvas.getContext("2d");let particles=[];
  function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
  addEventListener("resize",resize);resize();
+ // Give the fixed night sky a gentle upward drift as the visitor scrolls.
+ const starLayers=[...document.querySelectorAll(".stars")];
+ let scrollFrame=0;
+ function moveStarsWithScroll(){
+   if(scrollFrame)return;
+   scrollFrame=requestAnimationFrame(()=>{
+     const y=window.scrollY||0;
+     starLayers.forEach((layer,i)=>{layer.style.transform=`translate3d(0,${-y*(.055+i*.035)}px,0)`;});
+     scrollFrame=0;
+   });
+ }
+ addEventListener("scroll",moveStarsWithScroll,{passive:true});
+ moveStarsWithScroll();
+ // Occasional shooting stars add movement without competing with the fireworks.
+ const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function makeShootingStar(){
+   if(reducedMotion||document.hidden)return;
+   const star=document.createElement("span");
+   star.className="shooting-star";
+   star.style.left=(48+Math.random()*55)+"%";
+   star.style.top=(5+Math.random()*42)+"%";
+   document.querySelector(".sky").appendChild(star);
+   star.addEventListener("animationend",()=>star.remove(),{once:true});
+ }
+ if(!reducedMotion){
+   setTimeout(makeShootingStar,2600);
+   setInterval(makeShootingStar,8500);
+ }
  function burst(){const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.08+Math.random()*.42),hue=38+Math.random()*35;for(let i=0;i<30;i++){const a=Math.PI*2*i/30,v=1+Math.random()*2;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*25,hue});}}
  setInterval(burst,2100);
  function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.life--;ctx.globalAlpha=Math.max(0,p.life/75);ctx.fillStyle=`hsl(${p.hue},75%,75%)`;ctx.fillRect(p.x,p.y,2,2);});ctx.globalAlpha=1;requestAnimationFrame(draw);}draw();
