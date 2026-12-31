@@ -65,3 +65,31 @@
 .scene-art .art-year{top:30%;filter:drop-shadow(0 0 12px #d98ab6)}
 .scene-art .art-year text{stroke-width:2.4;animation:writeYear 5.5s ease forwards,fillYear 1.8s ease 3.7s forwards}
 @media(prefers-reduced-motion:reduce){.envelope,.env-icon:after,.scene:after,.scene-particle,.aurora,.road-light,.paint-blob,.art-year text{animation:none!important;transition:none!important}}
+
+
+/* FIX: ensure the scene is a real visible layer inside the opened letter. */
+#letterCard{position:relative;isolation:isolate;overflow:auto}
+#letterCard>.scene{position:absolute!important;inset:0!important;width:100%;height:100%;min-height:100%;z-index:1!important;display:block!important;overflow:hidden;pointer-events:none;border-radius:inherit}
+#letterCard>.scene:after{z-index:0}
+#letterCard>.scene .scene-particle{z-index:1!important;display:block!important;visibility:visible!important;opacity:.42;will-change:transform,opacity}
+#letterCard>.scene .falling-particle{animation:petalDrift 10s linear infinite!important}
+#letterCard>.scene .butterfly-particle{animation:butterflyFlight 12s ease-in-out infinite!important;opacity:.7!important}
+#letterCard>.scene .aurora{z-index:0;display:block!important}
+#letterCard>.scene .road-light{z-index:1;display:block!important}
+#letterCard>.scene .paint-blob{z-index:0;display:block!important}
+#letterCard>.scene .art-year{z-index:1}
+#letterCard>.scene .ink-trail{position:absolute;display:block;width:22%;height:2px;background:linear-gradient(90deg,transparent,#8e663eaa,transparent);transform-origin:left;animation:inkTrail 5s ease-in-out infinite;filter:blur(.2px)}
+#letterCard>.scene .ember{position:absolute;display:block;width:5px;height:5px;border-radius:50%;background:#d8754d;box-shadow:0 0 8px 3px #e0784c88,0 0 22px #c44d32aa;animation:emberLift 6s ease-out infinite}
+@keyframes inkTrail{0%,100%{transform:scaleX(.02) rotate(-8deg);opacity:0}30%,65%{transform:scaleX(1) rotate(-8deg);opacity:.75}}
+@keyframes emberLift{0%{transform:translate3d(0,20px,0) scale(.4);opacity:0}18%{opacity:.9}75%{opacity:.65}100%{transform:translate3d(-25px,-190px,0) scale(1.25);opacity:0}}
+/* More noticeable, but still soft enough to keep the letter readable. */
+.scene-violet .scene-particle{color:#9460bd!important;text-shadow:0 0 8px #c99be9}
+.scene-violet .butterfly-particle{font-size:26px!important}
+.scene-literary .scene-particle,.scene-vintage .scene-particle{color:#a77b3c!important;text-shadow:0 0 7px #d9b978}
+.scene-drive .scene-particle{color:#d0e2f8!important}
+.scene-nordic .scene-particle{color:#fff!important;text-shadow:0 0 8px #9ddded}
+.scene-journal .scene-particle{color:#8f6335!important;text-shadow:0 0 6px #d7b985}
+.scene-desi .scene-particle{color:#b66c52!important;text-shadow:0 0 8px #e2ae8e}
+.scene-finale .scene-particle{color:#c35b38!important;text-shadow:0 0 10px #f18a59}
+.scene-art .scene-particle{color:#b95d91!important;text-shadow:0 0 9px #e6a2c6}
+@media(prefers-reduced-motion:reduce){#letterCard>.scene .scene-particle,#letterCard>.scene .ink-trail,#letterCard>.scene .ember{animation:none!important}}
