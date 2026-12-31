@@ -18,7 +18,43 @@ function b64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 async function decrypt(obj,password){const salt=b64(obj.salt),iv=b64(obj.iv),cipher=b64(obj.ciphertext);const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:obj.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);return new TextDecoder().decode(plain)}
 $('#passwordForm').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#passwordInput').value;$('#passwordError').textContent='Checking…';try{const res=await fetch(`letters/${selected.slug}.json`);if(!res.ok)throw Error('Letter file not found');const obj=await res.json();const text=await decrypt(obj,pw);currentText=text;hide('passwordModal');openLetter(text)}catch(err){$('#passwordError').textContent='That password did not work. Please check it and try again.'}});
 function openLetter(text){$('#letterHeading').textContent=selected.name;$('#letterBody').textContent=text;$('#letterCard').className='letter-card theme-'+selected.key;$('#letterDecoration').textContent=selected.icon;addThemeScene();show('letterModal');document.body.style.overflow='hidden'}
-function addThemeScene(){const old=$('#letterScene');if(old)old.remove();const scene=document.createElement('div');scene.id='letterScene';scene.className='scene scene-'+selected.key;scene.setAttribute('aria-hidden','true');const configs={violet:['✿','❀','🦋','✿'],literary:['✧','❧','✦','·'],vintage:['✦','✧','·','✦'],drive:['━','━','✦','━'],nordic:['❄','✧','❄','·'],journal:['✒','·','✦','⌁'],desi:['✿','❀','·','✿'],finale:['✦','✹','·','✦'],art:['✦','✿','●','✧']};const pool=configs[selected.key]||['✦'];for(let i=0;i<34;i++){const el=document.createElement('span');el.className='scene-particle';el.textContent=pool[i%pool.length];if(['violet','desi','nordic'].includes(selected.key))el.classList.add('falling-particle');if(selected.key==='violet'&&el.textContent==='🦋')el.classList.add('butterfly-particle');el.style.left=(Math.random()*96+2)+'%';el.style.top=(Math.random()*100)+'%';el.style.animationDelay=(-Math.random()*18)+'s';el.style.animationDuration=(7+Math.random()*12)+'s';el.style.setProperty('--drift',(Math.random()*120-60)+'px');el.style.setProperty('--size',(10+Math.random()*20)+'px');scene.appendChild(el)}if(selected.key==='nordic'){for(let i=0;i<3;i++){const a=document.createElement('i');a.className='aurora aurora-'+i;scene.appendChild(a)}}if(selected.key==='drive'){for(let i=0;i<8;i++){const l=document.createElement('i');l.className='road-light';l.style.top=(15+i*10)+'%';l.style.animationDelay=(-i*.8)+'s';scene.appendChild(l)}}if(selected.key==='art'){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 600 180');svg.setAttribute('class','art-year');svg.innerHTML='<text x="300" y="126" text-anchor="middle">2027</text>';scene.appendChild(svg);for(let i=0;i<7;i++){const b=document.createElement('i');b.className='paint-blob blob-'+i;scene.appendChild(b)}}$('#letterCard').prepend(scene)}
+function addThemeScene(){
+ const old=$('#letterScene');if(old)old.remove();
+ const scene=document.createElement('div');scene.id='letterScene';scene.className='scene scene-'+selected.key;scene.setAttribute('aria-hidden','true');
+ const pools={
+  violet:['✿','❀','🦋','✿','❀'],literary:['✧','❧','✦','·','✧'],vintage:['✦','✧','·','✦'],drive:['✦','━','·'],nordic:['❄','✧','❄','·'],journal:['✒','·','✦','⌁'],desi:['✿','❀','✽','✿'],finale:['✦','✹','✧','·'],art:['✦','✿','●','✧']
+ };
+ const count=selected.key==='violet'||selected.key==='desi'||selected.key==='nordic'?42:30;
+ for(let i=0;i<count;i++){
+  const el=document.createElement('span');el.className='scene-particle';
+  const symbol=(pools[selected.key]||['✦'])[i%(pools[selected.key]||['✦']).length];el.textContent=symbol;
+  if(selected.key==='violet'||selected.key==='desi'||selected.key==='nordic')el.classList.add('falling-particle');
+  if(selected.key==='violet'&&symbol==='🦋')el.classList.add('butterfly-particle');
+  el.style.left=(Math.random()*94+3)+'%';el.style.top=(Math.random()*75)+'%';
+  el.style.animationDelay=(-Math.random()*16)+'s';
+  el.style.animationDuration=(selected.key==='nordic'?9+Math.random()*9:7+Math.random()*10)+'s';
+  el.style.setProperty('--drift',(Math.random()*150-75)+'px');
+  el.style.setProperty('--size',(selected.key==='violet'&&symbol==='🦋'?20:12+Math.random()*17)+'px');
+  scene.appendChild(el);
+ }
+ if(selected.key==='nordic'){
+  for(let i=0;i<3;i++){const a=document.createElement('i');a.className='aurora aurora-'+i;scene.appendChild(a)}
+ }
+ if(selected.key==='drive'){
+  for(let i=0;i<12;i++){const l=document.createElement('i');l.className='road-light';l.style.top=(12+i*7)+'%';l.style.animationDelay=(-i*.55)+'s';l.style.animationDuration=(3.5+(i%4))+'s';scene.appendChild(l)}
+ }
+ if(selected.key==='journal'){
+  for(let i=0;i<5;i++){const stroke=document.createElement('i');stroke.className='ink-trail';stroke.style.top=(22+i*13)+'%';stroke.style.left=(8+i*5)+'%';stroke.style.animationDelay=(-i*1.1)+'s';scene.appendChild(stroke)}
+ }
+ if(selected.key==='finale'){
+  for(let i=0;i<18;i++){const ember=document.createElement('i');ember.className='ember';ember.style.left=(Math.random()*94+3)+'%';ember.style.bottom=(Math.random()*18)+'%';ember.style.animationDelay=(-Math.random()*8)+'s';ember.style.animationDuration=(4+Math.random()*5)+'s';scene.appendChild(ember)}
+ }
+ if(selected.key==='art'){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 600 180');svg.setAttribute('class','art-year');svg.innerHTML='<text x="300" y="126" text-anchor="middle">2027</text>';scene.appendChild(svg);
+  for(let i=0;i<10;i++){const b=document.createElement('i');b.className='paint-blob blob-'+(i%7);b.style.left=(Math.random()*85)+'%';b.style.top=(Math.random()*85)+'%';b.style.animationDelay=(-Math.random()*8)+'s';scene.appendChild(b)}
+ }
+ $('#letterCard').prepend(scene);
+}
 function closeLetter(){hide('letterModal');document.body.style.overflow=''}
 $('#startSpotify').onclick=()=>{window.open(selected.spotify,'_blank','noopener');openPassword()};$('#noSound').onclick=openPassword;$('#soundToggle').onclick=()=>{if(audioCtx){stopAmbient();$('#soundToggle span').textContent='Ambient off'}else{startAmbient();$('#soundToggle span').textContent='Ambient on'}};
 function startAmbient(){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();const lfo=audioCtx.createOscillator(),lfoGain=audioCtx.createGain();osc.type='sine';osc.frequency.value=110;gain.gain.value=.018;lfo.frequency.value=.08;lfoGain.gain.value=12;lfo.connect(lfoGain);lfoGain.connect(osc.frequency);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();lfo.start()}catch(e){}}
