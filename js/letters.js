@@ -1,11 +1,10 @@
 window.LETTERS = [
-{id:"elif",name:"Elif",theme:"Violet Serenity",themeClass:"theme-violet",description:"Violet flowers · butterflies · serenity",audio:"assets/audio/elif.mp3",file:"encrypted-letters/elif.json"},
-{id:"zainab",name:"Zainab",theme:"Literary Elegance",themeClass:"theme-literary",description:"Books · parchment · pressed flowers",audio:"assets/audio/zainab.mp3",file:"encrypted-letters/zainab.json"},
-{id:"asim",name:"Asim",theme:"The Vintage Gentleman",themeClass:"theme-vintage",description:"Tailored · timeless · understated",audio:"assets/audio/asim.mp3",file:"encrypted-letters/asim.json"},
-{id:"tahir",name:"Tahir",theme:"Midnight Drive",themeClass:"theme-drive",description:"Night roads · headlights · motion",audio:"assets/audio/tahir.mp3",file:"encrypted-letters/tahir.json"},
-{id:"hassan",name:"Hassan",theme:"Nordic Horizons",themeClass:"theme-nordic",description:"Northern lights · new horizons",audio:"assets/audio/hassan.mp3",file:"encrypted-letters/hassan.json"},
-{id:"umar",name:"Umar",theme:"The Explorer’s Journal",themeClass:"theme-explorer",description:"Maps · cameras · discoveries",audio:"assets/audio/umar.mp3",file:"encrypted-letters/umar.json"},
-{id:"rabia",name:"Rabia",theme:"Desi Vintage",themeClass:"theme-desi",description:"Old Lahore · warm vintage florals",audio:"assets/audio/rabia.mp3",file:"encrypted-letters/rabia.json"},
-{id:"adil",name:"Adil",theme:"The Final Chapter",themeClass:"theme-final",description:"Cinematic skies · a new beginning",audio:"assets/audio/adil.mp3",file:"encrypted-letters/adil.json"},
-{id:"huzaifa",name:"Huzaifa",theme:"The Art House",themeClass:"theme-art",description:"Colour · ink · creative expression",audio:"assets/audio/huzaifa.mp3",file:"encrypted-letters/huzaifa.json"}
-];
+{id:"elif",name:"Elif",theme:"Violet Serenity",themeClass:"theme-violet",description:"Violet petals · butterflies · dreamy details",file:"encrypted-letters/elif.json",song:"Müslüm Gürses — Vazgeçtim",songQuery:"Müslüm Gürses Vazgeçtim"},
+{id:"zainab",name:"Zainab",theme:"Literary Elegance",themeClass:"theme-literary",description:"Antique books · parchment · burgundy and gold",file:"encrypted-letters/zainab.json",song:"Romantic Hindi / Urdu selection",songQuery:"romantic Urdu Hindi instrumental"},
+{id:"asim",name:"Asim",theme:"The Vintage Gentleman",themeClass:"theme-vintage",description:"Vintage tailoring · warm gold · timeless detail",file:"encrypted-letters/asim.json",song:"Taylor Swift selection",songQuery:"Taylor Swift warm acoustic songs"},
+{id:"tahir",name:"Tahir",theme:"Midnight Drive",themeClass:"theme-drive",description:"Night roads · headlights · cinematic motion",file:"encrypted-letters/tahir.json",song:"Meaningful Urdu vintage selection",songQuery:"meaningful Urdu songs vintage"},
+{id:"hassan",name:"Hassan",theme:"Nordic Horizons",themeClass:"theme-nordic",description:"Sweden · northern lights · new horizons",file:"encrypted-letters/hassan.json",song:"Alan Walker — Alfaaz (Relight)",songQuery:"Alan Walker Alfaaz Relight"},
+{id:"umar",name:"Umar",theme:"The Explorer’s Journal",themeClass:"theme-explorer",description:"Maps · photography · ink and discovery",file:"encrypted-letters/umar.json",song:"Urdu poetry instrumental",songQuery:"Urdu poetry instrumental background"},
+{id:"rabia",name:"Rabbiya Ji",theme:"Desi Vintage",themeClass:"theme-desi",description:"Old Lahore · warm vintage florals",file:"encrypted-letters/rabia.json",song:"Warm Urdu vintage selection",songQuery:"Urdu vintage romantic instrumental"},
+{id:"adil",name:"Adil",theme:"The Final Chapter",themeClass:"theme-final",description:"Cinematic skies · embers · a new beginning",file:"encrypted-letters/adil.json",song:"Sienna Spiro — The End Of The World",songQuery:"Sienna Spiro The End Of The World"},
+{id:"huzaifa",name:"Huzaifa",theme:"The Art House",themeClass:"theme-art",description:"Paint · calligraphy · expressive colour",file:"encrypted-letters/huzaifa.json",song:"Uplifting creative background music",songQuery:"uplifting cinematic instrumental"}];

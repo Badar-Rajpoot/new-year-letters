@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101426"><meta name="description" content="A little collection of New Year letters for 2027.">
+<meta name="theme-color" content="#101426">
+<meta name="description" content="A little collection of New Year letters for 2027.">
 <title>A Little Something for 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/sky-scroll.css">
 </head>
@@ -26,6 +28,19 @@
 </main>
 <footer><span>A little something, with love — Badr</span><span class="footer-star">✦</span><span>New Year 2027</span></footer>
 
+<dialog id="welcome-dialog" class="modal welcome-modal">
+ <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+ <div class="modal-mark" id="welcome-mark">✦</div><p class="eyebrow">A LITTLE MOMENT BEFORE YOU OPEN IT</p>
+ <h2 id="welcome-title">A letter is waiting</h2>
+ <p class="modal-copy" id="welcome-copy">Would you like a little background atmosphere while you read?</p>
+ <div class="welcome-actions">
+  <button class="gold-button" id="start-ambience">Start for a better experience <span>♪</span></button>
+  <button class="outline-button" id="continue-silent">Continue without music</button>
+ </div>
+ <p class="music-note" id="music-note">A soft, original ambient soundscape will play in this browser. You can pause it at any time.</p>
+ <a class="song-link" id="song-link" href="#" target="_blank" rel="noopener">Find the suggested song ↗</a>
+</dialog>
+
 <dialog id="password-dialog" class="modal">
  <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Close">×</button></form>
  <div class="modal-mark">✉</div><p class="eyebrow">A LETTER IS WAITING</p><h2 id="password-title">Your envelope</h2>
@@ -34,7 +49,7 @@
 </dialog>
 
 <section id="letter-view" class="letter-view" hidden>
- <div class="letter-topbar"><button id="back-button" class="text-button">← Back to envelopes</button><div class="audio-controls"><span id="music-status">♪ Music</span><button id="music-toggle" class="icon-button" aria-label="Play music">▶</button></div></div>
+ <div class="letter-topbar"><button id="back-button" class="text-button">← Back to envelopes</button><div class="audio-controls"><span id="music-status">♪ Music paused</span><button id="music-toggle" class="icon-button" aria-label="Play music">▶</button></div></div>
  <div id="letter-scene" class="letter-scene"><div id="theme-effects" class="theme-effects" aria-hidden="true"></div>
   <div class="letter-shell"><div class="letter-ribbon">A NEW YEAR LETTER</div>
    <article class="paper" id="paper"><div class="paper-top">✦ &nbsp; 2027 &nbsp; ✦</div><p class="letter-kicker">A LITTLE NOTE FOR</p><h1 id="recipient-name">Friend</h1><div class="paper-divider">❦</div><div id="letter-message" class="letter-message"></div><div class="letter-signoff" id="letter-signoff"></div><div class="paper-bottom">HAPPY NEW YEAR · 2027</div></article>
@@ -42,7 +57,6 @@
   <div id="finale" class="finale" hidden><p>HERE'S TO EVERYTHING AHEAD</p><h2>Happy New Year <span>2027</span></h2><div class="finale-spark">✦ ✧ ✦</div></div>
  </div>
  <div class="letter-actions"><p>Keep a little piece of this moment.</p><div class="action-row"><button id="download-letter" class="outline-button">↓ Download keepsake</button><button id="share-letter" class="outline-button">↗ Share</button><button id="copy-link" class="outline-button">⧉ Copy link</button><button id="story-card" class="outline-button">▧ Story card</button></div><p class="action-hint" id="share-status"></p></div>
- <audio id="letter-audio" preload="none" loop></audio>
 </section>
 
 <dialog id="creator-dialog" class="creator-modal">
@@ -54,7 +68,6 @@
    <label>Your letter<textarea id="c-body" required rows="9" placeholder="Write your message here. Separate paragraphs with a blank line."></textarea></label>
    <label>Sign-off<input id="c-signoff" maxlength="100" placeholder="With love, Badr"></label>
    <div class="two-fields"><label>Password<input id="c-password" type="password" required minlength="8" placeholder="At least 8 characters"></label><label>Theme<select id="c-theme"></select></label></div>
-   <label class="checkline"><input id="c-custom" type="checkbox"> Add this as a new envelope in this browser</label>
    <div class="creator-buttons"><button type="button" class="outline-button" id="preview-letter">Preview</button><button type="submit" class="gold-button">Encrypt & save</button></div>
    <p class="creator-hint">Letters are encrypted in your browser before saving. Your password is never stored. Local creations stay on this device until exported and published.</p>
   </form>
