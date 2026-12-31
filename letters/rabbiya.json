@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 310000,
+  "cipher": "AES-256-GCM",
+  "salt": "1eZreZau4mhLQ1DYTY9dpA==",
+  "iv": "/Jh5vxhf2voHh6pa",
+  "ciphertext": "n1UPNJfyN40skDe7u9Rv5ZiO+aZdmFFPHIIYxOVECkx0B/PVW9+yrhwyoi+YKL1DZVF4hL+VsxEFlM9t4Su35LCS7igsUZRhRerLXEjOwK1u+cESlxkMwOpLaoWelt8N4WjvYLw3inIKWRoGKjv6OrrFaD3LySDMfzdwSD9Jsk5tXwAIig1N6BaosNJH6opa27C2634SCDZEyBc1MxHr1E7Mi0gQJ9CKIx3mnKoG7KUnyPSHrSY9th0pdgnIh0s5xMmx53uM0SQ3gRL+udeWEmwA7Jlx2RXRjiGm+2tkvRt3gCGuJWPb78yil7cy/qFzYAbp/biJopR1PsLtP9MrERyumRra7CFdmoRUarEUtLb4g30Trd610zNX8QTprKp7ahycJ4RAg240hawd52MG4W5eMtanrzUmCVxLq80Zy72gWWp4SP9GSdqWD4RtTDheV+y4eORgFZ8QL9/sJW3nQ78zV+tru/1AVn/+IYthopiFNig4C7iWNNVzzUeYRGfUPCiBjIKV4XX3nBF7Y7CLvq91T2someZDhWr2FQRqdlDphuKCD6DbiTxxGBjhfWi3Bc2RTpozVlSn269W83XjCvuKtLe357amdMwU4cxJLd/ZUXt2aG1BorW7K0TuLxbx6uYj/U8t0/GGNjdgLcHgT2KpkYkdqRA488NrHo60m0/jZEvN0ZUeJNsycsOquSQxUgIvR41zvhePSVMtCQkCOtFLG1o/B/hqf8Rune4s+Ahesmuo1jwamMhO0OB6cCZHba5Jn6XOI5Vi6DrQSE1i6wiULJd4Z7W4JMFsqVQdpqmz1GBZAApe8iSzfODU6+dxf48/fTfN4gqKeVQn9OCb55wWXRfYuvva0r3A4949yu0xlIwpNmBnB4W8l/guSOJeGDtq6T7LuVb0NTt9PmVMd75bCVbbAkmHPbr0diBs6zlPMXSkwT84enuBuGLEDdbfPFBv9x0A/2wg0ISw/NJ1a08+AOCHN1aZC1183y+sEe4MqCEEbW+DFrgpuuhDXLLHkUPjyxdVtK3CqlAOXdptbzJr/eBhKqG0z0ejGC+JXkxyjWmwFA8lGRtF4LR23YtYAgmG5fewcDtoKqHxDisciU2abfQ9SyPJViQlWN5zW8qarzfeY2YzseQe0cavbwuKhuVnqMgBZFA1ff6BmE5Cgrl2wx3JdoxyhJ2azggqoCpdz1TjLGcjKdaUOvDekYVRuKyn9FALSrvgDrFt2zdaLMalmdT3L5wKGsjcPEo+YFImN3JnQTrff+6bXtRu5ixVvFtr2aGpNjbYJZ1LSJ4WNpbFbu4=",
+  "recipient": "Rabbiya Ji",
+  "theme": "Desi Vintage",
+  "themeKey": "desi"
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 310000,
+  "cipher": "AES-256-GCM",
+  "salt": "dO7Sp0AT8BmINLk1PN/HZQ==",
+  "iv": "Eadk/MV0NBqzO9VA",
+  "ciphertext": "OdHKgcqTBVrS1PsC/i9uOh11ifj/hUOwFwQscwvLP53JesnsMNLUCIz+hCLmYWrZ+90+k2J3QSQZ1phGS4fBSSr74mhtW81DJ+3Pk/NNOfz4XO8ADysbIwkQdzItReywzmRUtezC4O8M/sOIBS7hrK4hUB0qjzxNdvTHuo3ieC9m1oaDVeFuCl3nJEdXE7lrCb4cEHcVr48aH3MSRE4QEMBJ0YT6C51r0lgPGbgST4nZUfah3ipsBzdLd09WiCVi5JfFg7alQ+2CUXNXfab8NEA7tyAOGy/GAcNnzQFSciwQ8MK1SLBrwjaqwUF4p7uv0xw8YzmETe2ca7VGH8gTGWvdI55aZj1wOwNChCqertzKOWdrlFt3JMXJt+aVdoQw0KoY2JguUDM+qhtf3h3g+P04ej4wB+mNv5MKArNp0DHjYkCXbDVyWXcsashNs2FQP65KnjAlLpkjrf/v9VC6tbdD6+tQwgHUVtKoM2zQBlwG1P3LPgyEC1MpGRKt9B53ozh7rdCZbdhOjL62kmos0Y9e02ITUlhSiKw3fcWDxCE+iCYUsHI5cJRjDrWZyw2/0MEqvPp1ZMF6I1ngh62e0lXQQEBFQI8O8wuV3bxOsR+QWYeO8oqLTnztCoNpcRpr4C37BZcIBxxfWHibIx/ij/6KhBmZhWxrERPQaVDU6nTLgGfOXINHNivJm2kB0sm9kyBT/Eapk4vMZlsmrQLAtZ0i13A0DW1iDZcqS9g/8DdnJCddYfkPiwOjENEkInmeG/n4XNHEzmiiohCjeiA1IWXt3IX5JnlD/LVnYTDOHteaBRne8NA9rH05qSNi+Q==",
+  "recipient": "Adil",
+  "theme": "The Final Chapter",
+  "themeKey": "finale"
+}
