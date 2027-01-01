@@ -10,7 +10,7 @@ const people=[
 {slug:'huzaifa',name:'Huzaifa',theme:'The Art House',key:'art',icon:'✧',accent:'#e3a9c9',glow:'#cb6fa3',song:'A Sky Full of Stars — Coldplay',spotify:'https://open.spotify.com/track/1SbfNip4BWEnnluxxboZqc'}
 ];
 const $=s=>document.querySelector(s);let selected=null,currentText='',audioCtx=null,osc=null,gain=null;
-function render(){ $('#gallery').innerHTML=people.map((p,i)=>`<button class="envelope" data-person="${p.slug}" data-theme="${p.key}" style="--accent:${p.accent};--glow:${p.glow}"><span class="envelope-art" aria-hidden="true"><span class="envelope-orbit"></span><span class="env-icon">${p.icon}</span><span class="env-seal">✦</span></span><span class="env-number">LETTER NO. 0${i+1}</span><span class="env-name">${p.name}</span><span class="env-theme">${p.theme}</span><span class="env-open">OPEN YOUR LETTER <b>↗</b></span></button>`).join('');document.querySelectorAll('[data-person]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.person)));}
+function render(){ $('#gallery').innerHTML=people.map((p,i)=>`<button class="envelope" data-person="${p.slug}" style="--accent:${p.accent};--glow:${p.glow}"><span class="env-flap" aria-hidden="true"></span><div class="env-top"><span class="env-number">NO. 0${i+1}</span><span class="env-icon">${p.icon}</span></div><div class="env-name">${p.name}</div><div class="env-theme">${p.theme}</div><div class="env-open">OPEN ENVELOPE <span aria-hidden="true">↗</span></div></button>`).join('');document.querySelectorAll('[data-person]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.person)));}
 function show(id){$('#'+id).classList.remove('hidden')}function hide(id){$('#'+id).classList.add('hidden')}
 function choose(slug){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}
 function openPassword(){hide('musicModal');$('#passwordSpotify').href=selected.spotify;$('#passwordTitle').textContent=`A letter for ${selected.name}.`;$('#passwordInput').value='';$('#passwordError').textContent='';show('passwordModal');window.launchPasswordFireworks?.();setTimeout(()=>$('#passwordInput').focus(),80)}
@@ -101,55 +101,22 @@ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 $('#openStudio').onclick=()=>show('studioModal');$('#studioForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#studioName').value.trim(),text=$('#studioText').value.trim(),password=$('#studioPassword').value,theme=$('#studioTheme').value;if(password.length<6)return;const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text));const b=x=>btoa(String.fromCharCode(...x));const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const obj={version:1,kdf:'PBKDF2-SHA256',iterations:310000,cipher:'AES-256-GCM',salt:b(salt),iv:b(iv),ciphertext:b(new Uint8Array(ct)),recipient:name,theme,themeKey:theme};download(`${slug||'new-letter'}.json`,JSON.stringify(obj,null,2),'application/json');$('#studioStatus').textContent='Encrypted letter exported. Add this JSON to the letters folder and add its card/entry to js/app.js to publish it.'});
 if(location.hash.startsWith('#letter=')){const slug=location.hash.slice(8);if(people.some(p=>p.slug===slug)){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}}
 function stars(){
- const canvas=$('#sky'),ctx=canvas.getContext('2d');
- let w=0,h=0,dpr=1,field=[],targetScroll=window.scrollY||0,smoothScroll=targetScroll,raf=0,last=0,shooting=[];
+ const canvas=$('#sky'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,field=[],scrollY=window.scrollY||0,raf=0,last=0,shooting=[];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const rand=(a,b)=>a+Math.random()*(b-a);
- function resize(){
-  dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  field=Array.from({length:Math.round(w*(h>900?.06:.075))},()=>({
-   x:Math.random()*w,y:Math.random()*h,r:rand(.35,.95),depth:rand(.018,.065),
-   phase:rand(0,Math.PI*2),speed:rand(.3,.8),warm:Math.random()<.24,glow:Math.random()<.055
-  }));
- }
- function shoot(){
-  if(reduced||shooting.length>1)return;
-  shooting.push({x:rand(w*.12,w*.88),y:rand(h*.05,h*.35),vx:rand(3.2,5.4),vy:rand(1.4,2.5),life:0,max:rand(48,68),trail:[]});
- }
- function draw(t){
-  if(!last)last=t;
-  const dt=Math.min(2,(t-last)/16.67);last=t;
-  smoothScroll+=(targetScroll-smoothScroll)*Math.min(1,.105*dt);
-  if(Math.abs(targetScroll-smoothScroll)<.12)smoothScroll=targetScroll;
-  ctx.clearRect(0,0,w,h);
+ function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);field=Array.from({length:Math.round(w*(h>900?0.22:0.28))},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.35,1.45),depth:rand(.035,.22),phase:rand(0,Math.PI*2),speed:rand(.35,1.25),hue:rand(195,48),warm:Math.random()<.18,glow:Math.random()<.12}));}
+ function shoot(){if(reduced)return;shooting.push({x:rand(w*.08,w*.92),y:rand(h*.05,h*.42),vx:rand(5,9),vy:rand(2.3,4.4),life:0,max:rand(34,55),trail:[]})}
+ function draw(t){if(!last)last=t;const dt=Math.min(2,(t-last)/16.67);last=t;ctx.clearRect(0,0,w,h);
   const wrap=(v,m)=>(v%m+m)%m;
-  for(const s of field){
-   const y=wrap(s.y-smoothScroll*s.depth,h);
-   const twinkle=.72+.2*Math.sin(t*.00055*s.speed+s.phase);
-   ctx.globalAlpha=twinkle*(s.glow?.9:.62);
-   if(s.glow){
-    const g=ctx.createRadialGradient(s.x,y,0,s.x,y,s.r*7);
-    g.addColorStop(0,s.warm?'#ffe8c6aa':'#c5dcffaa');g.addColorStop(1,'transparent');
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,y,s.r*7,0,Math.PI*2);ctx.fill();
-   }
-   ctx.fillStyle=s.warm?'#ffe6c4':'#dbe8ff';
-   ctx.beginPath();ctx.arc(s.x,y,s.r*(s.glow?1.2:1),0,Math.PI*2);ctx.fill();
+  for(const s of field){const y=wrap(s.y-scrollY*s.depth,h),twinkle=.56+.38*Math.sin(t*.0007*s.speed+s.phase),alpha=twinkle*(s.glow?.95:.7);ctx.globalAlpha=alpha;
+   if(s.glow){const g=ctx.createRadialGradient(s.x,y,0,s.x,y,s.r*8);g.addColorStop(0,s.warm?'#ffe8c6aa':'#c5dcffaa');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,y,s.r*8,0,Math.PI*2);ctx.fill()}
+   ctx.fillStyle=s.warm?'#ffe6c4':'#dbe8ff';ctx.beginPath();ctx.arc(s.x,y,s.r*(s.glow?1.25:1),0,Math.PI*2);ctx.fill();
   }
-  if(!reduced&&Math.random()<.00024)shoot();
-  shooting=shooting.filter(p=>p.life<p.max);
-  for(const p of shooting){
-   p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.trail.push([p.x,p.y]);if(p.trail.length>16)p.trail.shift();
-   ctx.globalAlpha=Math.max(0,1-p.life/p.max)*.7;ctx.strokeStyle='#e8edff';ctx.lineWidth=1;
-   ctx.beginPath();p.trail.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.stroke();
-   ctx.fillStyle='#fff6dc';ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill();
-  }
+  if(!reduced&&Math.random()<.0015)shoot();
+  shooting=shooting.filter(p=>p.life<p.max);for(const p of shooting){p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.trail.push([p.x,p.y]);if(p.trail.length>12)p.trail.shift();ctx.globalAlpha=Math.max(0,1-p.life/p.max);ctx.strokeStyle='#e8edff';ctx.lineWidth=1.2;ctx.beginPath();p.trail.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.stroke();ctx.fillStyle='#fff6dc';ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=1;raf=requestAnimationFrame(draw);
  }
- addEventListener('resize',resize,{passive:true});
- addEventListener('scroll',()=>{targetScroll=window.scrollY||0},{passive:true});
- resize();
- if(!reduced)raf=requestAnimationFrame(draw);else draw(0);
+ addEventListener('resize',resize,{passive:true});addEventListener('scroll',()=>{scrollY=window.scrollY||0},{passive:true});resize();if(!reduced)raf=requestAnimationFrame(draw);else draw(0);
 }
 function fireworks(){
  const canvas=$('#fireworks'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],last=0,next=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
