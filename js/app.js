@@ -52,11 +52,11 @@ function openLetter(text){
  const opening=document.createElement('div');
  opening.className='letter-opening';
  opening.setAttribute('aria-hidden','true');
- opening.innerHTML='<div class="opening-envelope"><div class="opening-paper"></div><div class="opening-flap"></div><div class="opening-seal">✦</div></div>';
+ opening.innerHTML='<div class="opening-envelope"><div class="opening-back"></div><div class="opening-paper"><span></span><span></span><span></span></div><div class="opening-pocket"></div><div class="opening-flap"></div><div class="opening-seal">✦</div></div>';
  modal.appendChild(opening);
  requestAnimationFrame(()=>opening.classList.add('is-opening'));
- setTimeout(()=>{opening.classList.add('is-releasing')},1050);
- setTimeout(()=>{opening.remove();card.classList.remove('letter-awaiting');card.classList.add('letter-enter')},2050);
+ setTimeout(()=>{opening.classList.add('is-releasing')},1750);
+ setTimeout(()=>{opening.remove();card.classList.remove('letter-awaiting');card.classList.add('letter-enter')},2750);
 }
 function addThemeScene(){
  const modal=$('#letterModal'),card=$('#letterCard');
