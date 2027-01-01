@@ -154,7 +154,7 @@ function addThemeScene(){
  modal.insertBefore(overlay,card.nextSibling);
 }
 function closeLetter(){hide('letterModal');document.body.style.overflow=''}
-$('#startSpotify').onclick=()=>{window.open(selected.spotify,'_blank','noopener');openPassword()};$('#noSound').onclick=openPassword;
+$('#startSpotify').onclick=()=>{stopAmbient();window.open(selected.spotify,'_blank','noopener');openPassword()};['spotifyOpen','passwordSpotify','letterSpotify'].forEach(id=>$('#'+id).addEventListener('click',()=>stopAmbient()));$('#noSound').onclick=openPassword;
 const ambientAudio=$('#ambientAudio');let ambientEnabled=true;let ambientBlocked=false;
 function updateAmbientControl(){const playing=ambientEnabled&&!ambientAudio.paused;$('#soundToggle').setAttribute('aria-pressed',String(playing));$('#soundToggle').setAttribute('aria-label',playing?'Pause background music':'Play background music');$('#soundToggle span').textContent=playing?'Music on':(ambientBlocked?'Tap to play':'Music off')}
 function startAmbient(){ambientEnabled=true;ambientAudio.play().then(()=>{ambientBlocked=false;updateAmbientControl()}).catch(()=>{ambientBlocked=true;updateAmbientControl()})}
