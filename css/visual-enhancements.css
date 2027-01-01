@@ -170,3 +170,15 @@
 .scene-violet .tiny-butterfly:nth-child(3n):before,.scene-violet .tiny-butterfly:nth-child(3n):after{background:linear-gradient(145deg,#fff1d9,#f4c5a9 45%,#d99ac8)}
 .scene-violet .tiny-butterfly:nth-child(3n+1):before,.scene-violet .tiny-butterfly:nth-child(3n+1):after{background:linear-gradient(145deg,#fff0fc,#efb7e7 45%,#a986df)}
 .scene-violet .tiny-butterfly:nth-child(3n+2):before,.scene-violet .tiny-butterfly:nth-child(3n+2):after{background:linear-gradient(145deg,#f5faff,#b8d8f5 50%,#9d8bd7)}
+
+
+/* Full butterfly silhouettes: visible head, thorax, abdomen and four wings. */
+.tiny-butterfly{
+ width:25px;height:29px;display:grid;place-items:center;
+ font-family:system-ui,sans-serif;font-size:24px;line-height:1;
+ color:#ef9bc8;opacity:.92;
+ filter:drop-shadow(0 1px 3px #fff5) drop-shadow(0 0 9px #e99bc8);
+ animation:butterflyWander var(--duration) ease-in-out var(--delay) infinite;
+}
+.tiny-butterfly:before,.tiny-butterfly:after{content:none!important;display:none!important}
+.scene-violet .tiny-butterfly{color:#f2a4d0;filter:drop-shadow(0 1px 3px #fff8) drop-shadow(0 0 10px #e99bc8)}
