@@ -140,7 +140,7 @@ function stars(){
   shooting=shooting.filter(p=>p.life<p.max);
   for(const p of shooting){
    p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.trail.push([p.x,p.y]);if(p.trail.length>16)p.trail.shift();
-   ctx.globalAlpha=Math.max(0,1-p.life/p.max)*.7;ctx.strokeStyle='#e8edff';ctx.lineWidth:1;
+   ctx.globalAlpha=Math.max(0,1-p.life/p.max)*.7;ctx.strokeStyle='#e8edff';ctx.lineWidth=1;
    ctx.beginPath();p.trail.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.stroke();
    ctx.fillStyle='#fff6dc';ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill();
   }
