@@ -147,3 +147,9 @@
 .scene-overlay .ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#d87a55;box-shadow:0 0 8px #e7a17a;animation:emberRise 7s ease-in-out infinite}
 @media(max-width:820px){.overlay-violet,.overlay-desi{clip-path:inset(2% 3% 2% 3%)}}
 @media(prefers-reduced-motion:reduce){#letterModal>.letter-card,.tiny-butterfly,.letter-petal,.ambient-mote,.scene-overlay .ember{animation:none!important}.letter-petal{opacity:.18}}
+
+/* Keep the two small butterfly wings mirrored as they flutter. */
+.tiny-butterfly:before{animation-name:wingBeatLeft}
+.tiny-butterfly:after{animation-name:wingBeatRight}
+@keyframes wingBeatLeft{from{transform:rotate(-28deg) scaleY(1)}to{transform:rotate(25deg) scaleY(.5)}}
+@keyframes wingBeatRight{from{transform:scaleX(-1) rotate(-28deg) scaleY(1)}to{transform:scaleX(-1) rotate(25deg) scaleY(.5)}}
