@@ -896,3 +896,63 @@
   #letterCard>.scene-petal-layer .letter-petal{animation:none!important;opacity:.24!important}
   #letterCard>.scene-glow-layer .pink-light{animation:none!important;opacity:.28!important}
 }
+
+
+/* Gentle theme-matched paper gradients for every letter except Elif's
+   already-finalized pink stationery. Only the card background is changed. */
+#letterCard.theme-literary{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.72),transparent 38%),
+  radial-gradient(ellipse at 88% 92%,rgba(151,112,61,.13),transparent 46%),
+  radial-gradient(ellipse at 76% 18%,rgba(226,194,132,.24),transparent 40%),
+  linear-gradient(132deg,#fff9ed 0%,#f1e4ce 52%,#e7d4b7 100%)!important;
+}
+#letterCard.theme-vintage{
+ background:
+  radial-gradient(ellipse at 10% 8%,rgba(255,255,255,.68),transparent 40%),
+  radial-gradient(ellipse at 90% 88%,rgba(126,91,48,.15),transparent 46%),
+  radial-gradient(ellipse at 74% 16%,rgba(205,170,111,.22),transparent 40%),
+  linear-gradient(132deg,#f8f0e2 0%,#e8d9bf 52%,#d9c5a3 100%)!important;
+}
+#letterCard.theme-drive{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.78),transparent 40%),
+  radial-gradient(ellipse at 88% 92%,rgba(94,119,157,.16),transparent 47%),
+  radial-gradient(ellipse at 76% 16%,rgba(173,196,224,.28),transparent 42%),
+  linear-gradient(132deg,#f3f5f8 0%,#dfe5ed 52%,#cbd4e0 100%)!important;
+}
+#letterCard.theme-nordic{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.78),transparent 40%),
+  radial-gradient(ellipse at 88% 92%,rgba(78,143,159,.14),transparent 46%),
+  radial-gradient(ellipse at 76% 16%,rgba(165,220,230,.26),transparent 42%),
+  linear-gradient(132deg,#f7fbfc 0%,#e3f0f2 52%,#d3e4e9 100%)!important;
+}
+#letterCard.theme-journal{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.72),transparent 40%),
+  radial-gradient(ellipse at 88% 92%,rgba(139,108,59,.15),transparent 46%),
+  radial-gradient(ellipse at 76% 16%,rgba(222,190,125,.25),transparent 42%),
+  linear-gradient(132deg,#fff8e7 0%,#eee2c5 52%,#dfd0aa 100%)!important;
+}
+#letterCard.theme-desi{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.72),transparent 40%),
+  radial-gradient(ellipse at 88% 92%,rgba(170,101,76,.15),transparent 46%),
+  radial-gradient(ellipse at 76% 16%,rgba(236,177,145,.25),transparent 42%),
+  linear-gradient(132deg,#fff4e9 0%,#f0ded0 52%,#e4c8b5 100%)!important;
+}
+#letterCard.theme-finale{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.72),transparent 40%),
+  radial-gradient(ellipse at 88% 92%,rgba(151,91,69,.14),transparent 46%),
+  radial-gradient(ellipse at 76% 16%,rgba(211,165,144,.22),transparent 42%),
+  linear-gradient(132deg,#f7f3ef 0%,#e7ded8 52%,#d7c9c2 100%)!important;
+}
+#letterCard.theme-art{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.72),transparent 40%),
+  radial-gradient(ellipse at 88% 92%,rgba(151,101,145,.15),transparent 46%),
+  radial-gradient(ellipse at 76% 16%,rgba(207,154,190,.25),transparent 42%),
+  linear-gradient(132deg,#fff2f5 0%,#f0e1ed 52%,#e1d7ee 100%)!important;
+}
