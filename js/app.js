@@ -47,6 +47,7 @@ function openLetter(text){
  $('#letterDecoration').textContent=selected.icon;
  addThemeScene();
  show('letterModal');
+ renderManagementActions();
  document.body.style.overflow='hidden';
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){card.classList.remove('letter-awaiting');return;}
  const opening=document.createElement('div');
@@ -161,8 +162,88 @@ $('#downloadLetter').onclick=()=>{const html=`<!doctype html><html><head><meta c
 $('#shareLetter').onclick=async()=>{const url=new URL('https://badar-rajpoot.github.io/new-year-letters/');url.hash='letter='+selected.slug;const shareData={title:`A New Year letter for ${selected.name}`,text:`A little New Year letter is waiting for you.`,url:url.href};try{if(navigator.share){await navigator.share(shareData)}else{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}}catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}catch(_){$('#shareLetter').textContent='Copy link manually'}}};
 
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function download(name,data,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('#openStudio').onclick=()=>show('studioModal');$('#studioForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#studioName').value.trim(),letter=$('#studioText').value.trim(),password=$('#studioPassword').value,theme=$('#studioTheme').value,status=$('#studioStatus');if(!supabaseReady()){status.textContent='Publishing is not configured yet. The site owner must complete the one-time Supabase setup.';return}if(!name||name.length>80||!letter||letter.length>12000||password.length<6){status.textContent='Please check the name, letter length (maximum 12,000 characters), and password (at least 6 characters).';return}const button=$('#studioForm button[type=submit]');button.disabled=true;button.textContent='Encrypting & publishing…';status.textContent='Your letter is being encrypted and published…';try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(letter));const b=x=>btoa(String.fromCharCode(...x));const payload={version:1,kdf:'PBKDF2-SHA256',iterations:310000,cipher:'AES-256-GCM',salt:b(salt),iv:b(iv),ciphertext:b(new Uint8Array(ct)),recipient:name,theme,themeKey:theme};const response=await fetch(`${window.SUPABASE_URL}/rest/v1/letters`,{method:'POST',headers:{...dbHeaders(),'Prefer':'return=representation'},body:JSON.stringify({recipient:name,theme,encrypted_payload:payload})});if(!response.ok)throw Error(await response.text());const rows=await response.json();if(!rows.length)throw Error('No publication confirmation received');const row=rows[0],info=themeInfo[theme]||themeInfo.violet;communityPeople.push({id:row.id,slug:'community-'+row.id,name,theme:info[0],key:theme,icon:info[1],accent:info[2],glow:info[3],remote:true});render();status.textContent='Published! Your letter is now visible in the gallery for everyone.';$('#studioForm').reset()}catch(err){console.error(err);status.textContent='Could not publish. Please try again later.'}finally{button.disabled=false;button.textContent='Publish letter'}});async function loadCommunityLetters(){if(!supabaseReady())return;try{const response=await fetch(`${window.SUPABASE_URL}/rest/v1/letters?select=id,recipient,theme&order=created_at.asc`,{headers:dbHeaders()});if(!response.ok)return;const rows=await response.json();for(const row of rows){if(communityPeople.some(p=>p.id===row.id))continue;const info=themeInfo[row.theme]||themeInfo.violet;communityPeople.push({id:row.id,slug:'community-'+row.id,name:row.recipient,theme:info[0],key:row.theme,icon:info[1],accent:info[2],glow:info[3],remote:true})}render()}catch(e){console.warn('Community letters could not be loaded',e)}}
-if(location.hash.startsWith('#letter=')){const slug=location.hash.slice(8);if(people.some(p=>p.slug===slug)){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}}
+
+const ownerStorageKey=id=>'new-year-letter-owner-'+id;
+async function sha256Hex(value){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')}
+function makeOwnerToken(){const bytes=crypto.getRandomValues(new Uint8Array(32));return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function encryptLetterPayload(letter,password,name,theme){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(letter));
+ const b=x=>btoa(String.fromCharCode(...x));
+ return {version:1,kdf:'PBKDF2-SHA256',iterations:310000,cipher:'AES-256-GCM',salt:b(salt),iv:b(iv),ciphertext:b(new Uint8Array(ct)),recipient:name,theme,themeKey:theme};
+}
+async function manageRemoteLetter(id,token,action,recipient=null,theme=null,payload=null){
+ const response=await fetch(`${window.SUPABASE_URL}/rest/v1/rpc/manage_letter`,{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_id:id,p_token:token,p_action:action,p_recipient:recipient,p_theme:theme,p_encrypted_payload:payload})});
+ if(!response.ok)throw Error('Letter management request failed');
+ return await response.json()===true;
+}
+function renderManagementActions(){
+ document.querySelectorAll('[data-owner-action]').forEach(n=>n.remove());
+ if(!selected?.remote)return;
+ const token=localStorage.getItem(ownerStorageKey(selected.id));
+ if(!token)return;
+ const actions=$('#letterCard .letter-actions');
+ if(!actions)return;
+ const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edit letter';edit.dataset.ownerAction='edit';edit.addEventListener('click',openEditLetter);
+ const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Delete letter';del.dataset.ownerAction='delete';del.addEventListener('click',deleteRemoteLetter);
+ actions.insertBefore(edit,actions.firstChild);actions.insertBefore(del,edit.nextSibling);
+}
+function openEditLetter(){
+ if(!selected?.remote)return;
+ $('#editName').value=selected.name;
+ $('#editTheme').value=selected.key;
+ $('#editText').value=currentText;
+ $('#editPassword').value='';
+ $('#editStatus').textContent='';
+ show('editModal');
+}
+async function deleteRemoteLetter(){
+ if(!selected?.remote)return;
+ if(!confirm('Permanently delete this letter from the shared gallery? This cannot be undone.'))return;
+ const token=localStorage.getItem(ownerStorageKey(selected.id));
+ if(!token){alert('Creator access is not available on this browser.');return}
+ try{
+  const ok=await manageRemoteLetter(selected.id,token,'delete');
+  if(!ok)throw Error('Owner verification failed');
+  const id=selected.id;
+  localStorage.removeItem(ownerStorageKey(id));
+  const index=communityPeople.findIndex(p=>p.id===id);if(index>=0)communityPeople.splice(index,1);
+  closeLetter();render();alert('Your letter has been deleted.');
+ }catch(err){console.error(err);alert('The letter could not be deleted. Please check your connection and try again.')}
+}
+$('#editForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!selected?.remote)return;
+ const name=$('#editName').value.trim(),theme=$('#editTheme').value,letter=$('#editText').value.trim(),password=$('#editPassword').value,status=$('#editStatus'),button=$('#editForm button[type=submit]');
+ if(!name||name.length>80||!letter||letter.length>12000||password.length<6){status.textContent='Check the recipient name, letter length, and password (at least 6 characters).';return}
+ const token=localStorage.getItem(ownerStorageKey(selected.id));if(!token){status.textContent='Creator access was not found on this browser.';return}
+ button.disabled=true;button.textContent='Saving changes…';status.textContent='Encrypting your updated letter…';
+ try{
+  const payload=await encryptLetterPayload(letter,password,name,theme);
+  const ok=await manageRemoteLetter(selected.id,token,'edit',name,theme,payload);
+  if(!ok)throw Error('Owner verification failed');
+  const info=themeInfo[theme]||themeInfo.violet;
+  Object.assign(selected,{name,theme:info[0],key:theme,icon:info[1],accent:info[2],glow:info[3]});
+  const card=communityPeople.find(p=>p.id===selected.id);if(card)Object.assign(card,{name,theme:info[0],key:theme,icon:info[1],accent:info[2],glow:info[3]});
+  currentText=letter;$('#letterHeading').textContent=name;$('#letterBody').textContent=letter;$('#letterDecoration').textContent=info[1];$('#letterCard').className='letter-card theme-'+theme;$('#editStatus').textContent='Changes saved successfully.';
+  hide('editModal');render();renderManagementActions();
+ }catch(err){console.error(err);status.textContent='Could not save changes. Check your password and connection, then try again.'}
+ finally{button.disabled=false;button.textContent='Save changes'}
+});
+$('#restoreOwner').addEventListener('click',async()=>{
+ const id=prompt('Paste the Letter ID from your publishing confirmation:');if(!id)return;
+ const token=prompt('Paste your private recovery key:');if(!token)return;
+ try{const ok=await manageRemoteLetter(id.trim(),token.trim(),'verify');if(!ok)throw Error('Invalid key');
+  localStorage.setItem(ownerStorageKey(id.trim()),token.trim());
+  const person=communityPeople.find(p=>p.id===id.trim());if(person){selected=person;alert('Creator access restored. Open your letter to see Edit and Delete.')}
+  else alert('Creator access restored on this browser. Reload the gallery and open your letter.');
+ }catch(err){alert('That Letter ID and recovery key could not be verified.')}
+});
+
+$('#openStudio').onclick=()=>show('studioModal');$('#studioForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#studioName').value.trim(),letter=$('#studioText').value.trim(),password=$('#studioPassword').value,theme=$('#studioTheme').value,status=$('#studioStatus');if(!supabaseReady()){status.textContent='Publishing is not configured yet. The site owner must complete the one-time Supabase setup.';return}if(!name||name.length>80||!letter||letter.length>12000||password.length<6){status.textContent='Please check the name, letter length (maximum 12,000 characters), and password (at least 6 characters).';return}const button=$('#studioForm button[type=submit]');button.disabled=true;button.textContent='Encrypting & publishing…';status.textContent='Your letter is being encrypted and published…';try{const payload=await encryptLetterPayload(letter,password,name,theme);const ownerToken=makeOwnerToken();const ownerHash=await sha256Hex(ownerToken);const response=await fetch(`${window.SUPABASE_URL}/rest/v1/letters`,{method:'POST',headers:{...dbHeaders(),'Prefer':'return=representation'},body:JSON.stringify({recipient:name,theme,encrypted_payload:payload,owner_token_hash:ownerHash})});if(!response.ok)throw Error(await response.text());const rows=await response.json();if(!rows.length)throw Error('No publication confirmation received');const row=rows[0],info=themeInfo[theme]||themeInfo.violet;localStorage.setItem(ownerStorageKey(row.id),ownerToken);communityPeople.push({id:row.id,slug:'community-'+row.id,name,theme:info[0],key:theme,icon:info[1],accent:info[2],glow:info[3],remote:true});render();status.textContent='Published! Letter ID: '+row.id+' | PRIVATE RECOVERY KEY (save this): '+ownerToken;const copyRecovery=document.createElement('button');copyRecovery.type='button';copyRecovery.className='secondary';copyRecovery.textContent='Copy recovery details';copyRecovery.addEventListener('click',()=>navigator.clipboard.writeText('Letter ID: '+row.id+'\\nRecovery key: '+ownerToken).then(()=>{copyRecovery.textContent='Copied!'}).catch(()=>{copyRecovery.textContent='Copy unavailable'}));status.appendChild(document.createTextNode(' '));status.appendChild(copyRecovery);$('#studioForm').reset()}catch(err){console.error(err);status.textContent='Could not publish. Please try again later.'}finally{button.disabled=false;button.textContent='Publish letter'}});async function loadCommunityLetters(){if(!supabaseReady())return;try{const response=await fetch(`${window.SUPABASE_URL}/rest/v1/letters?select=id,recipient,theme&order=created_at.asc`,{headers:dbHeaders()});if(!response.ok)return;const rows=await response.json();for(const row of rows){if(communityPeople.some(p=>p.id===row.id))continue;const info=themeInfo[row.theme]||themeInfo.violet;communityPeople.push({id:row.id,slug:'community-'+row.id,name:row.recipient,theme:info[0],key:row.theme,icon:info[1],accent:info[2],glow:info[3],remote:true})}render();const hash=location.hash.startsWith('#letter=')?decodeURIComponent(location.hash.slice(8)):'';if(hash){const linked=[...people,...communityPeople].find(p=>p.slug===hash||p.id===hash);if(linked){selected=linked;if(linked.remote)openPassword();else{ $('#musicSong').textContent=linked.song;$('#spotifyOpen').href=linked.spotify;$('#passwordSpotify').href=linked.spotify;$('#letterSpotify').href=linked.spotify;show('musicModal')}}}}catch(e){console.warn('Community letters could not be loaded',e)}}
+
 function stars(){
  const canvas=$('#sky'),ctx=canvas.getContext('2d');
  let w=0,h=0,dpr=1,field=[],targetScroll=window.scrollY||0,smoothScroll=targetScroll,raf=0,last=0,shooting=[],nextShot=0;
