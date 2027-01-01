@@ -326,4 +326,4 @@ function fireworks(){
  addEventListener('resize',resize,{passive:true});resize();if(!reduced)requestAnimationFrame(draw);
 }
 stars();fireworks();loadCommunityLetters();
-const resumeAmbientAfterGesture=()=>{if(ambientEnabled&&ambientAudio.paused)startAmbient()};addEventListener('pointerdown',resumeAmbientAfterGesture,{passive:true});addEventListener('keydown',resumeAmbientAfterGesture);startAmbient();render();
+const resumeAmbientAfterGesture=e=>{if(e.target?.closest?.('#soundToggle'))return;if(ambientEnabled&&ambientAudio.paused)startAmbient()};addEventListener('pointerdown',resumeAmbientAfterGesture,{passive:true});addEventListener('keydown',resumeAmbientAfterGesture);startAmbient();render();
