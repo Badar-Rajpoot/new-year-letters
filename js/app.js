@@ -12,6 +12,7 @@ let people=[
 async function loadPublishedPeople(){
  try{const response=await fetch('letters/index.json?v='+Date.now(),{cache:'no-store'});if(response.ok){const published=await response.json();if(Array.isArray(published)&&published.length)people=published;}}catch(_){}
  render();
+ handleLetterHash();
 }
 const $=s=>document.querySelector(s);let selected=null,currentText='',audioCtx=null,osc=null,gain=null;
 function render(){ $('#gallery').innerHTML=people.map((p,i)=>`<button class="envelope" data-person="${p.slug}" style="--accent:${p.accent};--glow:${p.glow}"><span class="env-flap" aria-hidden="true"></span><span class="hover-effects" aria-hidden="true"></span><div class="env-top"><span class="env-number">NO. 0${i+1}</span><span class="env-icon">${p.icon}</span></div><div class="env-name">${p.name}</div><div class="env-theme">${p.theme}</div><div class="env-open">OPEN ENVELOPE <span aria-hidden="true">↗</span></div></button>`).join('');document.querySelectorAll('[data-person]').forEach(b=>{b.addEventListener('click',()=>choose(b.dataset.person));b.addEventListener('pointerenter',()=>playEnvelopeEffect(b));b.addEventListener('pointerleave',()=>{const layer=b.querySelector('.hover-effects');if(layer)layer.replaceChildren()});});}
@@ -217,7 +218,7 @@ $('#studioForm').addEventListener('submit',async e=>{
   people=list;render();$('#studioToken').value='';$('#studioPassword').value='';status.textContent='Published! The new envelope is now in the gallery. GitHub Pages may take a minute or two to deploy.';
  }catch(error){status.textContent='Publish failed: '+error.message+' Your letter text is still in the form; nothing was cleared.'}
 });
-if(location.hash.startsWith('#letter=')){const slug=location.hash.slice(8);if(people.some(p=>p.slug===slug)){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}}
+function handleLetterHash(){if(location.hash.startsWith('#letter=')){const slug=location.hash.slice(8);if(people.some(p=>p.slug===slug)){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}}}
 function stars(){
  const canvas=$('#sky'),ctx=canvas.getContext('2d');
  let w=0,h=0,dpr=1,field=[],targetScroll=window.scrollY||0,smoothScroll=targetScroll,raf=0,last=0,shooting=[],nextShot=0;
