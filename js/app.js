@@ -154,18 +154,9 @@ function addThemeScene(){
  modal.insertBefore(overlay,card.nextSibling);
 }
 function closeLetter(){hide('letterModal');document.body.style.overflow=''}
-$('#startSpotify').onclick=()=>{window.open(selected.spotify,'_blank','noopener');openPassword()};$('#noSound').onclick=openPassword;
-const ambientAudio=$('#ambientAudio'),soundToggle=$('#soundToggle');
-let ambientEnabled=false;
-function updateAmbientControl(){soundToggle.setAttribute('aria-pressed',String(ambientEnabled));soundToggle.setAttribute('aria-label',ambientEnabled?'Pause ambient background music':'Play ambient background music');soundToggle.querySelector('span').textContent=ambientEnabled?'Music on':'Turn music on'}
-async function startAmbient(){try{await ambientAudio.play();ambientEnabled=true;updateAmbientControl();return true}catch(e){ambientEnabled=false;updateAmbientControl();return false}}
-function stopAmbient(){ambientAudio.pause();ambientEnabled=false;updateAmbientControl()}
-soundToggle.addEventListener('click',()=>{if(ambientAudio.paused)startAmbient();else stopAmbient()});
-ambientAudio.addEventListener('play',()=>{ambientEnabled=true;updateAmbientControl()});
-ambientAudio.addEventListener('pause',()=>{ambientEnabled=false;updateAmbientControl()});
-updateAmbientControl();
-startAmbient();
-document.addEventListener('pointerdown',()=>{if(ambientAudio.paused)startAmbient()},{once:true});
+$('#startSpotify').onclick=()=>{window.open(selected.spotify,'_blank','noopener');openPassword()};$('#noSound').onclick=openPassword;$('#soundToggle').onclick=()=>{};
+let ambientEnabled=false;function startAmbient(){}
+function stopAmbient(){if(audioCtx){audioCtx.close();audioCtx=null}}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));$('#closeLetter').onclick=closeLetter;document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){if(m.id==='letterModal')closeLetter();else hide(m.id)}}));
 $('#downloadLetter').onclick=()=>{const html=`<!doctype html><html><head><meta charset="utf-8"><title>A letter for ${selected.name}</title><style>body{max-width:720px;margin:60px auto;padding:30px;background:#f1e9dc;color:#29251f;font:18px/1.8 Georgia;white-space:pre-wrap}h1{text-align:center;font-weight:normal}</style></head><body><h1>A letter for ${selected.name}</h1>${escapeHtml(currentText)}</body></html>`;download(`${selected.slug}-new-year-2027.html`,html,'text/html')};$('#copyLetter').onclick=async()=>{try{await navigator.clipboard.writeText(currentText);$('#copyLetter').textContent='Copied!';setTimeout(()=>$('#copyLetter').textContent='Copy text',1500)}catch(e){$('#copyLetter').textContent='Copy unavailable'}};
 $('#shareLetter').onclick=async()=>{const url=new URL('https://badar-rajpoot.github.io/new-year-letters/');url.hash='letter='+selected.slug;const shareData={title:`A New Year letter for ${selected.name}`,text:`A little New Year letter is waiting for you.`,url:url.href};try{if(navigator.share){await navigator.share(shareData)}else{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}}catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}catch(_){$('#shareLetter').textContent='Copy link manually'}}};
