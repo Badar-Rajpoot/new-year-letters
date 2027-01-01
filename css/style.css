@@ -260,3 +260,56 @@ footer{background:linear-gradient(180deg,transparent,#070a15aa);border-color:#c1
 /* Supporting line for the final New Year greeting. */
 .intro-note{max-width:690px;margin:18px auto 0;color:#c7cada;font-size:clamp(14px,1.15vw,16px);line-height:1.9;letter-spacing:.01em;text-shadow:0 0 16px #aebde933}
 @media(max-width:600px){.intro-note{font-size:14px;line-height:1.8;padding:0 6px}}
+
+
+/* New headline typography: editorial display serif with a soft starlit glow. */
+.hero h1{font-family:'Bodoni Moda','Cormorant Garamond',serif;font-weight:500;letter-spacing:-.045em;text-shadow:0 0 14px #e6d2ad55,0 0 34px #c4a8e044,0 12px 40px #0008}
+.hero h1 em{font-weight:500;text-shadow:0 0 12px #e8d6b5aa,0 0 32px #d8bd8b88,0 0 58px #b99d7255}
+.intro-note{max-width:740px;font-family:'Cormorant Garamond',serif;font-size:clamp(18px,1.8vw,23px);line-height:1.8;color:#e0d9e9;text-shadow:0 0 16px #cbb7e855,0 0 30px #a88fd044}
+.ambient-dock:disabled{opacity:.65;cursor:default;filter:saturate(.65)}
+/* Rebuild envelopes as tactile, folded stationery rather than glassy cards. */
+.envelope{
+ min-height:232px;padding:27px 25px 25px;color:#32291f;
+ border:1px solid color-mix(in srgb,var(--accent) 62%,#b9a47e);
+ border-radius:4px;
+ background:
+  radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 62%),
+  repeating-linear-gradient(0deg,#6c543008 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#f2e8d7,#d9c8ad);
+ box-shadow:inset 0 0 0 5px #fff5,inset 0 0 0 6px #8e76512b,0 16px 34px #0006;
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;z-index:0;opacity:1;
+ background:
+  linear-gradient(145deg,transparent 49.75%,#8b765244 50%,transparent 50.35%),
+  linear-gradient(215deg,transparent 49.75%,#8b765244 50%,transparent 50.35%),
+  radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 68%);
+}
+.envelope:after{inset:11px;border:1px solid #8d765044;border-radius:2px}
+.envelope .env-number,.envelope .env-theme{color:#756650}
+.envelope .env-name{color:#382d25;text-shadow:0 1px #fff8}
+.envelope .env-icon{color:var(--accent);filter:drop-shadow(0 2px 3px #725a3c66)}
+.envelope .env-open{color:#70553a;border-top:1px solid #8d765044;padding-top:10px}
+.envelope .env-flap{top:-39px;width:80px;height:80px;border-color:#9b805c66;background:linear-gradient(135deg,#f5ead8,#d8c5a8);box-shadow:0 3px 10px #5b463322}
+.envelope:hover{background:
+ radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%),
+ repeating-linear-gradient(0deg,#6c543008 0 1px,transparent 1px 5px),
+ linear-gradient(145deg,#fff1dc,#e0ceb0);
+ border-color:var(--accent);box-shadow:inset 0 0 0 5px #fff7,inset 0 0 0 6px #8e765155,0 23px 42px #0007,0 0 22px color-mix(in srgb,var(--glow) 35%,transparent)}
+.envelope:hover .env-name{color:#211a15}
+@media(max-width:760px){.envelope{min-height:220px;padding:25px 18px}}
+/* Elif's page: warm pink handmade-paper texture, with enough contrast for long reading. */
+#letterCard.theme-violet{
+ background-color:#f4e4ed;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,#fff9f6cc,transparent 48%),
+  radial-gradient(ellipse at 88% 90%,#d9a9c044,transparent 48%),
+  repeating-linear-gradient(0deg,#9b66800b 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,#ffffff35 0 1px,transparent 1px 6px),
+  linear-gradient(135deg,#f8edf2,#efdde8 55%,#ead5e2);
+ color:#30232c;
+}
+#letterCard.theme-violet:after{opacity:.27;mix-blend-mode:multiply}
+#letterCard.theme-violet .letter-body{color:#30232c;text-shadow:0 1px #fff6}
+#letterCard.theme-violet .letter-topline{color:#806477}
+#letterCard.theme-violet .letter-decoration{color:#b36d9c;text-shadow:0 0 12px #e5a9ce}
