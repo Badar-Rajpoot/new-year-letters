@@ -195,3 +195,40 @@
 .envelope .env-open{position:static!important;display:inline-block!important;margin-top:22px!important}
 .envelope:hover{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%),repeating-linear-gradient(0deg,#6c543008 0 1px,transparent 1px 5px),linear-gradient(145deg,#fff1dc,#e0ceb0)!important;border-color:var(--accent)!important}
 @media(max-width:760px){.envelope{min-height:205px!important;padding:23px 18px!important}.envelope .env-name{margin-top:25px!important}}
+
+
+/* Elif's scene: natural falling petals behind the paper, with clear pink butterfly silhouettes. */
+.scene-violet{background:radial-gradient(ellipse at 50% 20%,#c9a2e811,transparent 48%),radial-gradient(ellipse at 50% 90%,#8c6caa0d,transparent 55%)!important}
+.scene-violet:before{display:none!important}
+.scene-violet .tiny-butterfly{
+ position:absolute!important;z-index:1!important;display:block!important;
+ width:auto!important;height:auto!important;left:var(--x)!important;top:var(--y)!important;
+ font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;
+ font-size:calc(15px * var(--scale))!important;line-height:1!important;
+ opacity:.76!important;filter:none!important;text-shadow:none!important;
+ animation:butterflyWander var(--duration) ease-in-out var(--delay) infinite!important;
+}
+.scene-violet .tiny-butterfly:before,.scene-violet .tiny-butterfly:after{content:none!important;display:none!important}
+.scene-violet .letter-petal{
+ position:absolute!important;display:block!important;z-index:1!important;
+ left:var(--left)!important;top:-18px!important;width:8px!important;height:12px!important;
+ padding:0!important;border:0!important;border-radius:78% 22% 72% 28%!important;
+ background:linear-gradient(145deg,#e9b9c8,#c985a0)!important;
+ color:transparent!important;box-shadow:none!important;text-shadow:none!important;
+ opacity:0!important;filter:none!important;
+ animation:pagePetalFall var(--duration) linear var(--delay) infinite!important;
+}
+.scene-violet .letter-petal:nth-of-type(3n){background:#d9a0b4!important}
+.scene-violet .letter-petal:nth-of-type(3n+1){background:#edc5cd!important}
+.scene-violet .letter-petal:nth-of-type(3n+2){background:#c985a0!important}
+.scene-violet .letter-petal:before,.scene-violet .letter-petal:after{content:none!important;display:none!important}
+@keyframes pagePetalFall{
+ 0%{transform:translate3d(0,-20px,0) rotate(0) scale(.82);opacity:0}
+ 9%{opacity:.5}
+ 50%{transform:translate3d(var(--sway),52vh,0) rotate(var(--spin)) scale(1);opacity:.48}
+ 100%{transform:translate3d(calc(var(--sway) * -.35),108vh,0) rotate(calc(var(--spin) * -1)) scale(.72);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-violet .tiny-butterfly,.scene-violet .letter-petal{animation:none!important}
+ .scene-violet .letter-petal{opacity:.24!important}
+}
