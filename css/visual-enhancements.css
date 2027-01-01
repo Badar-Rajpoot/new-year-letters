@@ -348,56 +348,67 @@
 }
 
 
-/* Final envelope-only refinement: quiet at rest, softly tinted on hover. */
+/* Envelope finish: softly coloured stationery with a graceful, tactile hover. */
 .envelope{
- background:linear-gradient(145deg,#20232d,#141722 72%)!important;
- border-color:#ffffff16!important;
- box-shadow:inset 0 1px 0 #ffffff0b,0 12px 28px #0003!important;
- color:#c9c8ce!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 22%,#202437),color-mix(in srgb,var(--accent) 11%,#111827) 76%)!important;
+ border:1px solid color-mix(in srgb,var(--accent) 35%,#ffffff22)!important;
+ box-shadow:inset 0 1px 0 #ffffff20,0 14px 32px #0004!important;
+ color:#e5e0e8!important;
  transform:translateY(0);
- transition:transform .7s cubic-bezier(.2,.75,.2,1),background .7s ease,border-color .7s ease,box-shadow .7s ease!important;
+ transition:transform .75s cubic-bezier(.2,.75,.2,1),background .75s ease,border-color .75s ease,box-shadow .75s ease!important;
 }
+.envelope[data-person="elif"]{--accent:#b99ad8;--glow:#b99ad8;background:linear-gradient(145deg,#40334f,#211c32 76%)!important}
+.envelope[data-person="zainab"]{--accent:#c5a18b;--glow:#c5a18b;background:linear-gradient(145deg,#493b3b,#29232e 76%)!important}
+.envelope[data-person="asim"]{--accent:#d0b47a;--glow:#d0b47a;background:linear-gradient(145deg,#4a3d30,#29242a 76%)!important}
+.envelope[data-person="tahir"]{--accent:#9db9d8;--glow:#9db9d8;background:linear-gradient(145deg,#293c52,#172438 76%)!important}
+.envelope[data-person="hassan"]{--accent:#8fc9c7;--glow:#8fc9c7;background:linear-gradient(145deg,#29464b,#172a35 76%)!important}
+.envelope[data-person="umar"]{--accent:#cbb17d;--glow:#cbb17d;background:linear-gradient(145deg,#453c2d,#27252a 76%)!important}
+.envelope[data-person="rabbiya"]{--accent:#d5a08f;--glow:#d5a08f;background:linear-gradient(145deg,#4b3537,#2a222c 76%)!important}
+.envelope[data-person="adil"]{--accent:#c98770;--glow:#c98770;background:linear-gradient(145deg,#493036,#251f2a 76%)!important}
+.envelope[data-person="huzaifa"]{--accent:#c99ac0;--glow:#91b6d4;background:radial-gradient(ellipse at 90% 100%,#91b6d42b,transparent 52%),linear-gradient(145deg,#443247,#242238 76%)!important}
 .envelope:before{
- opacity:.10!important;
+ opacity:.17!important;
  background:
-  linear-gradient(145deg,transparent 49.7%,#ffffff18 50%,transparent 50.5%),
-  linear-gradient(215deg,transparent 49.7%,#ffffff18 50%,transparent 50.5%)!important;
- transition:opacity .7s ease!important;
+  linear-gradient(145deg,transparent 49.7%,color-mix(in srgb,var(--accent) 42%,transparent) 50%,transparent 50.5%),
+  linear-gradient(215deg,transparent 49.7%,color-mix(in srgb,var(--accent) 42%,transparent) 50%,transparent 50.5%),
+  radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--glow) 28%,transparent),transparent 70%)!important;
+ transition:opacity .75s ease,filter .75s ease!important;
 }
 .envelope:after{
- border-color:#ffffff12!important;
- opacity:.55!important;
- transition:inset .7s ease,border-color .7s ease,opacity .7s ease!important;
+ border-color:color-mix(in srgb,var(--accent) 34%,#ffffff20)!important;
+ opacity:.65!important;
+ transition:inset .75s cubic-bezier(.2,.75,.2,1),border-color .75s ease,opacity .75s ease!important;
 }
 .envelope .env-flap{
- background:linear-gradient(135deg,#292d39,#171b27 72%)!important;
- border-color:#ffffff19!important;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,#283047),#171d2c 76%)!important;
+ border-color:color-mix(in srgb,var(--accent) 40%,#ffffff22)!important;
  box-shadow:0 5px 16px #0003!important;
- transition:transform .7s cubic-bezier(.2,.75,.2,1),background .7s ease,border-color .7s ease!important;
+ transition:transform .75s cubic-bezier(.2,.75,.2,1),background .75s ease,border-color .75s ease,box-shadow .75s ease!important;
 }
 .envelope .env-icon{
- color:#c9c8ce!important;
- border-color:#ffffff20!important;
- background:radial-gradient(circle,#ffffff0b,transparent 72%)!important;
- animation:quietSeal 6s ease-in-out infinite!important;
+ color:color-mix(in srgb,var(--accent) 70%,#fff)!important;
+ border-color:color-mix(in srgb,var(--accent) 55%,#ffffff25)!important;
+ background:radial-gradient(circle,color-mix(in srgb,var(--glow) 22%,transparent),transparent 72%)!important;
+ animation:sealPulse 5.5s ease-in-out infinite!important;
 }
-.envelope .env-icon:after{border-color:#ffffff13!important}
-.envelope .env-name{color:#dedce2!important;transition:color .7s ease,letter-spacing .7s ease!important}
-.envelope .env-open{color:#aaaab5!important;transition:color .7s ease!important}
+.envelope .env-icon:after{border-color:color-mix(in srgb,var(--accent) 34%,transparent)!important}
+.envelope .env-name{color:#f0eaf0!important;transition:color .75s ease,letter-spacing .75s ease!important}
+.envelope .env-open{color:#c9c3d0!important;transition:color .75s ease!important}
 .envelope:hover{
- transform:translateY(-7px) scale(1.012)!important;
- background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,#20232d),color-mix(in srgb,var(--accent) 7%,#141722) 72%)!important;
- border-color:color-mix(in srgb,var(--accent) 32%,#ffffff18)!important;
- box-shadow:inset 0 1px 0 #ffffff16,0 18px 38px #0005,0 0 22px -13px var(--glow)!important;
+ transform:translateY(-8px) scale(1.012)!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 34%,#293044),color-mix(in srgb,var(--accent) 18%,#151d2c) 76%)!important;
+ border-color:color-mix(in srgb,var(--accent) 62%,#ffffff32)!important;
+ box-shadow:inset 0 1px 0 #ffffff2b,0 24px 48px #0006,0 0 30px -10px color-mix(in srgb,var(--glow) 52%,transparent)!important;
 }
-.envelope:hover:before{opacity:.22!important}
-.envelope:hover:after{inset:7px!important;border-color:color-mix(in srgb,var(--accent) 28%,#ffffff18)!important;opacity:.8!important}
+.envelope:hover:before{opacity:.34!important;filter:brightness(1.12)}
+.envelope:hover:after{inset:6px!important;border-color:color-mix(in srgb,var(--accent) 58%,#ffffff30)!important;opacity:.95!important}
 .envelope:hover .env-flap{
- transform:translateX(-50%) rotate(45deg) translateY(-3px)!important;
- background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 17%,#292d39),#171b27 72%)!important;
- border-color:color-mix(in srgb,var(--accent) 30%,#ffffff19)!important;
+ transform:translateX(-50%) rotate(45deg) translateY(-4px)!important;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 40%,#30384b),#1a2232 76%)!important;
+ border-color:color-mix(in srgb,var(--accent) 60%,#ffffff30)!important;
+ box-shadow:0 8px 20px #0004!important;
 }
-.envelope:hover .env-icon{color:color-mix(in srgb,var(--accent) 72%,#fff)!important;border-color:color-mix(in srgb,var(--accent) 38%,#ffffff20)!important}
-.envelope:hover .env-name{color:#f0edf2!important;letter-spacing:.025em!important}
-.envelope:hover .env-open{color:#e0dce5!important}
-@keyframes quietSeal{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.envelope:hover .env-icon{color:#fff!important;border-color:color-mix(in srgb,var(--accent) 72%,#ffffff40)!important}
+.envelope:hover .env-name{color:#fff!important;letter-spacing:.035em!important}
+.envelope:hover .env-open{color:#f0eaf2!important}
+@media(prefers-reduced-motion:reduce){.envelope,.envelope:before,.envelope:after,.envelope .env-flap,.envelope .env-icon{transition:none!important;animation:none!important}}
