@@ -856,3 +856,43 @@
 #letterCard>.scene-petal-layer .letter-petal,#letterCard>.scene-glow-layer .pink-light{position:absolute;z-index:1!important;pointer-events:none!important}
 #letterCard:after{z-index:0!important;pointer-events:none!important}
 #letterCard>*:not(.scene-petal-layer):not(.scene-glow-layer){position:relative;z-index:2}
+
+
+/* Elif's visible page atmosphere: shaped drifting petals and gentle rose glows. */
+#letterCard>.scene-petal-layer{
+  display:block!important;
+  height:100%!important;
+  overflow:hidden!important;
+}
+#letterCard>.scene-petal-layer .letter-petal{
+  display:block!important;
+  width:var(--petal-size)!important;
+  height:calc(var(--petal-size) * 1.55)!important;
+  border-radius:75% 0 75% 0!important;
+  background:linear-gradient(145deg,#fff0f6 0%,#e8a3c0 48%,#bd7195 100%)!important;
+  box-shadow:0 1px 5px #a84d7844,0 0 8px #e8a5ca33!important;
+  opacity:0!important;
+  animation:elifPetalDrift var(--duration) linear var(--delay) infinite!important;
+  will-change:transform,opacity;
+}
+#letterCard>.scene-petal-layer .letter-petal:nth-child(3n){
+  background:linear-gradient(145deg,#fff4f5,#efb4c6 52%,#c77e9b)!important;
+}
+#letterCard>.scene-petal-layer .letter-petal:nth-child(3n+1){
+  background:linear-gradient(145deg,#fff1f8,#e7a6c8 52%,#b96d98)!important;
+}
+@keyframes elifPetalDrift{
+  0%{transform:translate3d(0,-24px,0) rotate(0deg) scale(.72);opacity:0}
+  9%{opacity:.72}
+  48%{transform:translate3d(var(--sway),calc(var(--fall-distance) * .48),0) rotate(calc(var(--spin) * .52)) scale(1);opacity:.58}
+  100%{transform:translate3d(calc(var(--sway) * -.35),var(--fall-distance),0) rotate(var(--spin)) scale(.78);opacity:0}
+}
+#letterCard>.scene-glow-layer .pink-light{
+  min-width:8px!important;min-height:8px!important;
+  box-shadow:0 0 18px 6px #e8a5ca55,0 0 34px 11px #f4c4dc33!important;
+  filter:blur(.15px);
+}
+@media(prefers-reduced-motion:reduce){
+  #letterCard>.scene-petal-layer .letter-petal{animation:none!important;opacity:.24!important}
+  #letterCard>.scene-glow-layer .pink-light{animation:none!important;opacity:.28!important}
+}
