@@ -784,3 +784,49 @@
 .envelope[data-person="tahir"] .smoke-particle{border-color:#c5d8ec55;filter:blur(3px)!important}
 .envelope[data-person="tahir"] .light-particle{animation-duration:3.6s!important;opacity:0}
 @media(prefers-reduced-motion:reduce){.envelope:hover:after{box-shadow:none!important}}
+
+
+/* Letter-opening sequence: a sealed envelope opens before the paper is revealed. */
+#letterCard.letter-awaiting{opacity:0!important;visibility:hidden!important;animation:none!important}
+#letterCard.letter-enter{visibility:visible!important;animation:letterLift 1.15s cubic-bezier(.16,.82,.22,1) both!important}
+.letter-opening{position:fixed;z-index:8;left:50%;top:50%;width:min(72vw,430px);height:260px;transform:translate(-50%,-50%) scale(.82);opacity:0;pointer-events:none;perspective:1100px}
+.letter-opening.is-opening{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .35s ease,transform .65s cubic-bezier(.18,.8,.22,1)}
+.opening-envelope{position:absolute;inset:0;border-radius:8px;background:linear-gradient(145deg,#f8e9d9,#d8c1aa);border:1px solid #f8e7d0;box-shadow:0 28px 90px #0009,inset 0 1px #fff9;overflow:visible}
+.opening-envelope:before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(145deg,transparent 49.7%,#b99c83 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.7%,#b99c83 50%,transparent 50.5%);opacity:.65}
+.opening-paper{position:absolute;left:7%;top:12%;width:86%;height:76%;border-radius:4px;background:linear-gradient(135deg,#fffdf8,#f0e4d6);box-shadow:0 5px 18px #4a302522;transform:translateY(0);transition:transform 1.05s cubic-bezier(.18,.78,.2,1)}
+.opening-flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:68%;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 88%);background:linear-gradient(145deg,#e8d2bd,#b99680);filter:drop-shadow(0 5px 5px #684c3833);transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
+.opening-seal{position:absolute;z-index:4;left:50%;top:48%;width:42px;height:42px;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d7a6,#9d654b);color:#fff0d8;font:18px Georgia;box-shadow:0 3px 12px #573b3666;transition:opacity .35s,transform .5s}
+.letter-opening.is-opening .opening-flap{transform:rotateX(178deg);filter:drop-shadow(0 -3px 5px #684c3822)}
+.letter-opening.is-opening .opening-paper{transform:translateY(-118px)}
+.letter-opening.is-opening .opening-seal{opacity:0;transform:translate(-50%,-50%) scale(.45)}
+.letter-opening.is-releasing{opacity:0;transform:translate(-50%,-56%) scale(1.08);transition:opacity .7s ease,transform .7s ease}
+@media(max-width:600px){.letter-opening{width:min(82vw,360px);height:220px}}
+@media(prefers-reduced-motion:reduce){.letter-opening{display:none!important}#letterCard.letter-awaiting{opacity:1!important;visibility:visible!important}}
+/* Elif's stationery: layered blush gradients, fine diagonal woven grain, and soft rose light. */
+#letterCard.theme-violet{
+ --letter-accent:#965477!important;--letter-glow:#e7a6c8!important;
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.76),transparent 38%),
+  radial-gradient(ellipse at 88% 92%,rgba(174,91,139,.15),transparent 46%),
+  radial-gradient(ellipse at 75% 18%,rgba(255,190,220,.32),transparent 38%),
+  repeating-linear-gradient(132deg,rgba(126,65,99,.045) 0 1px,transparent 1px 13px),
+  repeating-linear-gradient(42deg,rgba(255,255,255,.20) 0 1px,transparent 1px 21px),
+  linear-gradient(132deg,#fff1f5 0%,#f4dce8 46%,#eacddd 100%)!important;
+ color:#382735!important;
+}
+#letterCard.theme-violet:before{border-color:#a96f8b44!important;box-shadow:inset 0 0 32px #fff5!important}
+#letterCard.theme-violet .letter-topline{color:#81566c!important}
+#letterCard.theme-violet .letter-decoration{color:#b36d91!important;text-shadow:0 0 16px #e7a6c8!important}
+#letterCard.theme-violet h2,#letterCard.theme-violet .letter-body{color:#392737!important}
+#letterCard.theme-violet .letter-body::first-letter{color:#a34f78!important}
+#letterCard.theme-violet .letter-end{color:#493044!important}
+#letterCard.theme-violet .letter-end span{color:#a6537c!important}
+#letterCard.theme-violet .letter-actions{border-color:#b9849d66!important}
+#letterCard.theme-violet .letter-actions .secondary{color:#654357!important;border-color:#bd8da5!important}
+#letterCard.theme-violet .letter-actions .primary{background:#a75f82!important;border-color:#a75f82!important;color:#fff!important}
+.scene-petal-layer{position:absolute;inset:0 auto auto 0;width:100%;z-index:1;overflow:hidden;pointer-events:none}
+.scene-petal-layer .letter-petal{z-index:1}
+.scene-glow-layer{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.pink-light{position:absolute;left:var(--left);top:var(--top);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle,#fff8fc 0%,#f6b8d8 28%,#e58fbd55 58%,transparent 75%);box-shadow:0 0 15px 5px #e8a5ca44;opacity:0;animation:pinkLightFloat var(--duration) ease-in-out var(--delay) infinite}
+@keyframes pinkLightFloat{0%,100%{transform:translate3d(0,12px,0) scale(.65);opacity:0}25%,70%{opacity:.72}50%{transform:translate3d(var(--drift),-22px,0) scale(1.2);opacity:.48}}
+@media(prefers-reduced-motion:reduce){.pink-light{animation:none!important;opacity:.22}}
