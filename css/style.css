@@ -113,3 +113,13 @@
  #letterCard .letter-actions{margin-top:27px}
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after{animation:none!important}}
+
+/* Fine ambient highlights layered over the paper while the reader scrolls. */
+.scene-spark{position:absolute;left:var(--left);top:var(--top);color:var(--spark-color,#a985bd);font:12px Georgia,serif;opacity:0;pointer-events:none;animation:sparkDrift var(--duration) ease-in-out var(--delay) infinite;filter:drop-shadow(0 0 6px currentColor)}
+.overlay-violet .scene-spark{--spark-color:#a77bc7}
+.overlay-literary .scene-spark,.overlay-vintage .scene-spark,.overlay-journal .scene-spark{--spark-color:#b18a50}
+.overlay-drive .scene-spark,.overlay-nordic .scene-spark{--spark-color:#8bbbcf}
+.overlay-desi .scene-spark{--spark-color:#bd806a}
+.overlay-finale .scene-spark{--spark-color:#c2765c}
+.overlay-art .scene-spark{--spark-color:#c275a0}
+@keyframes sparkDrift{0%,100%{transform:translate3d(0,12px,0) scale(.55) rotate(0);opacity:0}30%{opacity:.48}65%{transform:translate3d(var(--drift),-22px,0) scale(1.1) rotate(35deg);opacity:.65}}
