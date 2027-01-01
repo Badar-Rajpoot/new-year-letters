@@ -153,3 +153,8 @@
 .tiny-butterfly:after{animation-name:wingBeatRight}
 @keyframes wingBeatLeft{from{transform:rotate(-28deg) scaleY(1)}to{transform:rotate(25deg) scaleY(.5)}}
 @keyframes wingBeatRight{from{transform:scaleX(-1) rotate(-28deg) scaleY(1)}to{transform:scaleX(-1) rotate(25deg) scaleY(.5)}}
+
+
+/* Delicate celestial atmosphere for the homepage. */
+.home-firework-glow{position:fixed;z-index:1;pointer-events:none;border-radius:50%;width:260px;height:260px;transform:translate(-50%,-50%);background:radial-gradient(circle,#e8c98a12,transparent 68%);mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){.home-firework-glow{display:none}}
