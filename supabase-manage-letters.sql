@@ -9,6 +9,8 @@ revoke all on public.letters from anon;
 grant select (id, recipient, theme, created_at, encrypted_payload) on public.letters to anon;
 grant insert (recipient, theme, encrypted_payload, owner_token_hash) on public.letters to anon;
 
+drop function if exists public.manage_letter(uuid,text,text,text,jsonb,boolean);
+
 create or replace function public.manage_letter(
  p_id uuid,
  p_token text,
