@@ -269,3 +269,13 @@ footer{background:linear-gradient(180deg,transparent,#070a15aa);border-color:#c1
 .hero-divider span{height:1px;width:55px;background:linear-gradient(90deg,transparent,#b99b70)}
 .hero-instruction{max-width:580px;margin:0 auto;color:#aaa7b4;font-size:12px;line-height:1.8;letter-spacing:.015em}
 @media(max-width:760px){.hero{padding-top:75px!important}.hero h1{font-size:clamp(48px,12vw,68px)!important}.hero-instruction{padding:0 10px}}
+
+/* First-visit music entry: playback starts from a clear user gesture. */
+.music-entry{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(39,38,65,.97),rgba(7,10,24,.99) 72%);backdrop-filter:blur(16px);transition:opacity .6s ease,visibility .6s ease}
+.music-entry-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.music-entry-card{width:min(100%,440px);padding:42px 30px;text-align:center;border:1px solid rgba(214,190,151,.24);border-radius:22px;background:rgba(12,15,31,.72);box-shadow:0 24px 90px rgba(0,0,0,.38)}
+.music-entry-mark{font-family:Georgia,serif;font-size:42px;color:#d9c49e;margin-bottom:18px;text-shadow:0 0 24px rgba(217,196,158,.38)}
+.music-entry-card h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,46px);font-weight:400;color:#eadfc9;margin:14px 0 10px}
+.music-entry-card p{font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.8;color:#b8b6c1;margin:0 auto 24px;max-width:310px}
+.music-entry-card .primary{min-width:210px}
+.music-entry-note{display:block;margin-top:16px;font:10px 'DM Sans',sans-serif;letter-spacing:.08em;color:#89899a}
