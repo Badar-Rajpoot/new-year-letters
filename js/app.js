@@ -165,7 +165,47 @@ ambientAudio.addEventListener('play',updateAmbientControl);ambientAudio.addEvent
 $('#enterWithMusic').onclick=()=>{startAmbient();$('#musicEntry').classList.add('music-entry-leaving');setTimeout(()=>$('#musicEntry').remove(),650)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));$('#closeLetter').onclick=closeLetter;document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){if(m.id==='letterModal')closeLetter();else hide(m.id)}}));
 $('#downloadLetter').onclick=()=>{const html=`<!doctype html><html><head><meta charset="utf-8"><title>A letter for ${selected.name}</title><style>body{max-width:720px;margin:60px auto;padding:30px;background:#f1e9dc;color:#29251f;font:18px/1.8 Georgia;white-space:pre-wrap}h1{text-align:center;font-weight:normal}</style></head><body><h1>A letter for ${selected.name}</h1>${escapeHtml(currentText)}</body></html>`;download(`${selected.slug}-new-year-2027.html`,html,'text/html')};$('#copyLetter').onclick=async()=>{try{await navigator.clipboard.writeText(currentText);$('#copyLetter').textContent='Copied!';setTimeout(()=>$('#copyLetter').textContent='Copy text',1500)}catch(e){$('#copyLetter').textContent='Copy unavailable'}};
-$('#shareLetter').onclick=async()=>{const url=new URL('https://badar-rajpoot.github.io/new-year-letters/');url.hash='letter='+selected.slug;const shareData={title:`A New Year letter for ${selected.name}`,text:`A little New Year letter is waiting for you.`,url:url.href};try{if(navigator.share){await navigator.share(shareData)}else{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}}catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}catch(_){$('#shareLetter').textContent='Copy link manually'}}};
+async function makeStoryImage(){
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+ const ctx=canvas.getContext('2d');
+ const palettes={violet:['#171225','#4b3265','#d9b7f4'],literary:['#171713','#51412d','#e0c69b'],vintage:['#171511','#55452b','#dfc184'],drive:['#0d1421','#263c58','#c6d8f2'],nordic:['#0c1c2b','#1e5368','#b8e8f6'],journal:['#1d1912','#58452b','#e5c994'],desi:['#241713','#684132','#efc0a5'],finale:['#1b1718','#55403d','#dfc6bd'],art:['#211522','#613c59','#f0b9d8']};
+ const p=palettes[selected.key]||palettes.violet;
+ const bg=ctx.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,p[0]);bg.addColorStop(.55,p[1]);bg.addColorStop(1,'#080b19');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1920);
+ let seed=selected.name.length*19+selected.key.length*31;
+ for(let i=0;i<150;i++){seed=(seed*9301+49297)%233280;const x=seed/233280*1080;seed=(seed*9301+49297)%233280;const y=seed/233280*1920;const r=1+(i%3)*.7;ctx.globalAlpha=.25+(i%5)*.11;ctx.fillStyle='#fff4df';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ ctx.strokeStyle=p[2]+'88';ctx.lineWidth=2;ctx.beginPath();ctx.arc(540,790,350,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(540,790,370,0,Math.PI*2);ctx.stroke();
+ ctx.textAlign='center';ctx.fillStyle=p[2];ctx.font='500 27px Georgia';ctx.fillText('A LITTLE SOMETHING, WITH LOVE',540,280);
+ ctx.font='normal 110px Georgia';ctx.fillText('2027',540,410);
+ ctx.font='normal 125px Georgia';ctx.fillText(selected.icon||'✦',540,770);
+ ctx.fillStyle='#fff8ed';ctx.font='normal 76px Georgia';ctx.fillText(selected.name,540,1010);
+ ctx.fillStyle=p[2];ctx.font='normal 34px Georgia';ctx.fillText('A letter made just for you.',540,1090);
+ ctx.fillStyle='#f3eadd';ctx.font='normal 30px Georgia';ctx.fillText('Your little New Year surprise is waiting.',540,1450);
+ ctx.fillStyle=p[2];ctx.font='500 25px Arial';ctx.fillText('OPEN THE LINK IN MY STORY',540,1630);
+ ctx.strokeStyle=p[2]+'88';ctx.beginPath();ctx.moveTo(250,1700);ctx.lineTo(830,1700);ctx.stroke();
+ ctx.fillStyle='#d8d0c7';ctx.font='24px Arial';ctx.fillText('Tap the link sticker to read your letter',540,1760);
+ return await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+}
+$('#shareLetter').textContent='Share to Instagram Story';
+$('#shareLetter').onclick=async()=>{
+ const url=new URL('https://badar-rajpoot.github.io/new-year-letters/');url.hash='letter='+selected.slug;
+ const button=$('#shareLetter'),original='Share to Instagram Story';button.disabled=true;button.textContent='Preparing story…';
+ try{
+  const blob=await makeStoryImage();if(!blob)throw Error('Could not create story image');
+  const file=new File([blob],`${selected.slug}-new-year-story.png`,{type:'image/png'});
+  try{await navigator.clipboard.writeText(url.href)}catch(_){}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:`A New Year letter for ${selected.name}`,text:'Add the copied letter link using Instagram’s Link sticker.'});
+   button.textContent='Link copied — add Link sticker';
+  }else{
+   download(file.name,blob,'image/png');
+   button.textContent='Story image saved — link copied';
+  }
+ }catch(e){
+  if(e&&e.name==='AbortError'){button.textContent=original;return}
+  try{await navigator.clipboard.writeText(url.href);button.textContent='Link copied — story image unavailable'}
+  catch(_){button.textContent='Could not prepare story'}
+ }finally{button.disabled=false;setTimeout(()=>{button.textContent=original},5000)}
+};
 
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function download(name,data,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 
