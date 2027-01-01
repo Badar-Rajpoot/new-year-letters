@@ -10,7 +10,28 @@ const people=[
 {slug:'huzaifa',name:'Huzaifa',theme:'The Art House',key:'art',icon:'✧',accent:'#e3a9c9',glow:'#cb6fa3',song:'A Sky Full of Stars — Coldplay',spotify:'https://open.spotify.com/track/1SbfNip4BWEnnluxxboZqc'}
 ];
 const $=s=>document.querySelector(s);let selected=null,currentText='',audioCtx=null,osc=null,gain=null;
-function render(){ $('#gallery').innerHTML=people.map((p,i)=>`<button class="envelope" data-person="${p.slug}" style="--accent:${p.accent};--glow:${p.glow}"><span class="env-flap" aria-hidden="true"></span><div class="env-top"><span class="env-number">NO. 0${i+1}</span><span class="env-icon">${p.icon}</span></div><div class="env-name">${p.name}</div><div class="env-theme">${p.theme}</div><div class="env-open">OPEN ENVELOPE <span aria-hidden="true">↗</span></div></button>`).join('');document.querySelectorAll('[data-person]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.person)));}
+function render(){ $('#gallery').innerHTML=people.map((p,i)=>`<button class="envelope" data-person="${p.slug}" style="--accent:${p.accent};--glow:${p.glow}"><span class="env-flap" aria-hidden="true"></span><span class="hover-effects" aria-hidden="true"></span><div class="env-top"><span class="env-number">NO. 0${i+1}</span><span class="env-icon">${p.icon}</span></div><div class="env-name">${p.name}</div><div class="env-theme">${p.theme}</div><div class="env-open">OPEN ENVELOPE <span aria-hidden="true">↗</span></div></button>`).join('');document.querySelectorAll('[data-person]').forEach(b=>{b.addEventListener('click',()=>choose(b.dataset.person));b.addEventListener('pointerenter',()=>playEnvelopeEffect(b));b.addEventListener('pointerleave',()=>{const layer=b.querySelector('.hover-effects');if(layer)layer.replaceChildren()});});}
+function playEnvelopeEffect(card){
+ const layer=card.querySelector('.hover-effects');if(!layer)return;layer.replaceChildren();
+ const effects={
+  elif:['❀','✿','❁','❀'],zainab:['✧','❧','·','✦'],asim:['✦','·','✧','✴'],tahir:['smoke','light','smoke','light'],hassan:['❄','✧','❅','·'],umar:['⌁','✒','·','✧'],rabbiya:['✿','❀','✽','❁'],adil:['✦','✹','·','✧'],huzaifa:['●','✦','✧','✿']
+ };
+ const symbols=effects[card.dataset.person]||['✧'];
+ const count=card.dataset.person==='tahir'?15:19;
+ for(let i=0;i<count;i++){
+  const particle=document.createElement('i');particle.className='hover-particle';
+  const kind=symbols[i%symbols.length];
+  if(kind==='smoke'||kind==='light')particle.classList.add(kind==='smoke'?'smoke-particle':'light-particle');
+  else particle.textContent=kind;
+  particle.style.setProperty('--x',(Math.random()*88+6)+'%');
+  particle.style.setProperty('--y',(Math.random()*62+22)+'%');
+  particle.style.setProperty('--delay',(Math.random()*.9)+'s');
+  particle.style.setProperty('--duration',(2.2+Math.random()*2.4)+'s');
+  particle.style.setProperty('--drift',(Math.random()*90-45)+'px');
+  particle.style.setProperty('--scale',(0.65+Math.random()*.85).toFixed(2));
+  layer.appendChild(particle);
+ }
+}
 function show(id){$('#'+id).classList.remove('hidden')}function hide(id){$('#'+id).classList.add('hidden')}
 function choose(slug){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}
 function openPassword(){hide('musicModal');$('#passwordSpotify').href=selected.spotify;$('#passwordTitle').textContent=`A letter for ${selected.name}.`;$('#passwordInput').value='';$('#passwordError').textContent='';show('passwordModal');window.launchPasswordFireworks?.();setTimeout(()=>$('#passwordInput').focus(),80)}
