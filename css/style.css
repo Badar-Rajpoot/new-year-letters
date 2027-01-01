@@ -194,3 +194,24 @@ footer{background:linear-gradient(180deg,transparent,#070a15aa);border-color:#c1
 @media(max-width:760px){.hero{min-height:610px;padding-top:105px;padding-bottom:82px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.envelope{min-height:230px;padding:25px 14px 28px}.env-theme{font-size:9px}.ambient-dock{right:14px;bottom:14px}}
 @media(max-width:520px){.hero{min-height:570px;padding:94px 18px 72px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero:after{top:8%;letter-spacing:1rem}.gallery-wrap{padding-left:17px;padding-right:17px}.gallery{grid-template-columns:1fr;gap:14px}.envelope{min-height:218px}.section-head{align-items:flex-end}.section-head h2{font-size:32px}.ambient-dock{padding:11px 13px}.creator-entry{margin-top:38px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}.envelope,.envelope:before,.envelope:after,.env-icon,.ambient-dock{transition:none!important}}
+
+
+/* Refined letter paper, hidden scroll chrome, and right-aligned sign-off. */
+#letterModal>.letter-card{
+ scrollbar-width:none;
+ -ms-overflow-style:none;
+ background-color:#f4ecdf;
+ background-image:
+  radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.62),transparent 42%),
+  radial-gradient(ellipse at 85% 88%,rgba(153,119,78,.10),transparent 48%),
+  repeating-linear-gradient(0deg,rgba(118,91,58,.018) 0px,rgba(118,91,58,.018) 1px,transparent 1px,transparent 4px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0px,rgba(255,255,255,.10) 1px,transparent 1px,transparent 5px);
+}
+#letterModal>.letter-card::-webkit-scrollbar{display:none;width:0;height:0}
+#letterCard:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='.22'/%3E%3C/svg%3E")}
+#letterCard .letter-end{display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin:38px 0 0 auto;max-width:260px;line-height:1.5}
+#letterCard .letter-end span{margin-top:3px}
+#letterCard .letter-actions{position:relative;z-index:4}
+#letterCard .share-help{position:relative;z-index:4;text-align:center;color:#766b5c;font:12px/1.6 'DM Sans',sans-serif;margin:12px auto 0;max-width:54ch}
+#letterCard .letter-body{position:relative;z-index:2}
+@media(max-width:600px){#letterCard .letter-end{margin-top:30px}}
