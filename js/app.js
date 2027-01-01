@@ -41,7 +41,7 @@ function addThemeScene(){
   Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v));
   parent.appendChild(el);return el;
  };
- const count=selected.key==='violet'?17:selected.key==='nordic'?34:selected.key==='desi'?24:18;
+ const count=selected.key==='violet'?24:selected.key==='nordic'?42:selected.key==='desi'?30:24;
  for(let i=0;i<count;i++){
   if(selected.key==='violet'){
    add(backdrop,'tiny-butterfly',{
@@ -60,8 +60,12 @@ function addThemeScene(){
    p.style.animationDuration=rand(11,22)+'s';
   }
  }
+ for(let i=0;i<22;i++){
+  const spark=add(overlay,'scene-spark',{'--left':rand(5,95)+'%','--top':rand(4,96)+'%','--delay':(-rand(0,12))+'s','--duration':rand(7,15)+'s','--drift':rand(-35,35)+'px'});
+  spark.textContent=['✧','·','✦'][i%3];
+ }
  if(selected.key==='violet'||selected.key==='desi'){
-  for(let i=0;i<34;i++){
+  for(let i=0;i<48;i++){
    const p=add(overlay,'letter-petal '+(i<18?'opening-petal':'reading-petal'),{
     '--left':rand(12,88)+'%','--delay':(i<18?rand(0,.75):rand(0,12))+'s',
     '--duration':rand(9,17)+'s','--sway':rand(-65,65)+'px','--spin':rand(-240,240)+'deg',
