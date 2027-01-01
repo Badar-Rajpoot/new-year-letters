@@ -412,3 +412,26 @@
 .envelope:hover .env-name{color:#fff!important;letter-spacing:.035em!important}
 .envelope:hover .env-open{color:#f0eaf2!important}
 @media(prefers-reduced-motion:reduce){.envelope,.envelope:before,.envelope:after,.envelope .env-flap,.envelope .env-icon{transition:none!important;animation:none!important}}
+
+
+/* Final typography balance: keep the envelope artwork coloured; soften only its lettering at rest. */
+.envelope .env-number,
+.envelope .env-theme,
+.envelope .env-name,
+.envelope .env-open{
+ color:#a9a4b0!important;
+ text-shadow:none!important;
+ transition:color .55s ease,text-shadow .55s ease,letter-spacing .55s ease!important;
+}
+.envelope .env-name{color:#b9b3bf!important}
+.envelope .env-open{color:#aaa5b2!important}
+.envelope:hover .env-number,
+.envelope:hover .env-theme{color:#e1dce7!important}
+.envelope:hover .env-name{
+ color:#fff!important;
+ text-shadow:0 0 18px color-mix(in srgb,var(--glow) 30%,transparent)!important;
+}
+.envelope:hover .env-open{color:#f2edf5!important}
+@media(prefers-reduced-motion:reduce){
+ .envelope .env-number,.envelope .env-theme,.envelope .env-name,.envelope .env-open{transition:none!important}
+}
