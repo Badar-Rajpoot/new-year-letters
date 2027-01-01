@@ -42,15 +42,16 @@ function addThemeScene(){
   Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v));
   parent.appendChild(el);return el;
  };
- const count=selected.key==='violet'?17:selected.key==='nordic'?30:selected.key==='desi'?22:18;
+ const count=selected.key==='violet'?10:selected.key==='nordic'?30:selected.key==='desi'?22:18;
  for(let i=0;i<count;i++){
   if(selected.key==='violet'){
    const butterfly=add(backdrop,'tiny-butterfly',{
-    '--x':rand(2,98)+'%','--y':rand(5,92)+'%','--dx':rand(-95,95)+'px',
-    '--dy':rand(-100,100)+'px','--dx2':rand(-110,110)+'px','--dy2':rand(-120,120)+'px',
-    '--turn':rand(-28,28)+'deg','--duration':rand(13,23)+'s','--delay':(-rand(0,22))+'s',
-    '--scale':rand(.55,.95)
+    '--x':rand(3,97)+'%','--y':rand(8,90)+'%','--dx':rand(-75,75)+'px',
+    '--dy':rand(-85,85)+'px','--dx2':rand(-90,90)+'px','--dy2':rand(-95,95)+'px',
+    '--turn':rand(-18,18)+'deg','--duration':rand(17,27)+'s','--delay':(-rand(0,27))+'s',
+    '--scale':rand(.72,1.02)
    });
+   butterfly.textContent='🦋';
    butterfly.setAttribute('aria-hidden','true');
   }else{
    const symbols={literary:['✧','❧','✦'],vintage:['✦','·','✧'],drive:['✧','·','✦'],nordic:['❄','✧','·'],journal:['⌁','✧','·'],desi:['✿','❀','✽'],finale:['✦','✹','·'],art:['✦','✿','●']}[selected.key]||['✧'];
@@ -62,16 +63,16 @@ function addThemeScene(){
    p.style.animationDuration=rand(11,22)+'s';
   }
  }
- for(let i=0;i<22;i++){
+ if(selected.key!=='violet')for(let i=0;i<22;i++){
   const spark=add(overlay,'scene-spark',{'--left':rand(5,95)+'%','--top':rand(4,96)+'%','--delay':(-rand(0,12))+'s','--duration':rand(7,15)+'s','--drift':rand(-35,35)+'px'});
   spark.textContent=['✧','·','✦'][i%3];
  }
  if(selected.key==='violet'||selected.key==='desi'){
-  for(let i=0;i<34;i++){
-   const p=add(overlay,'letter-petal blossom '+(i<14?'opening-petal':'reading-petal'),{
-    '--left':rand(12,88)+'%','--delay':(i<18?rand(0,.75):rand(0,12))+'s',
-    '--duration':rand(9,17)+'s','--sway':rand(-65,65)+'px','--spin':rand(-240,240)+'deg',
-    '--petal-size':rand(17,25)+'px'
+  for(let i=0;i<38;i++){
+   const p=add(backdrop,'letter-petal',{
+    '--left':rand(4,96)+'%','--delay':(-rand(0,24))+'s',
+    '--duration':rand(13,22)+'s','--sway':rand(-48,48)+'px',
+    '--spin':rand(-210,210)+'deg','--petal-size':rand(7,12)+'px'
    });
    p.setAttribute('aria-hidden','true');
   }
