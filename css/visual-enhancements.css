@@ -830,3 +830,29 @@
 .pink-light{position:absolute;left:var(--left);top:var(--top);width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle,#fff8fc 0%,#f6b8d8 28%,#e58fbd55 58%,transparent 75%);box-shadow:0 0 15px 5px #e8a5ca44;opacity:0;animation:pinkLightFloat var(--duration) ease-in-out var(--delay) infinite}
 @keyframes pinkLightFloat{0%,100%{transform:translate3d(0,12px,0) scale(.65);opacity:0}25%,70%{opacity:.72}50%{transform:translate3d(var(--drift),-22px,0) scale(1.2);opacity:.48}}
 @media(prefers-reduced-motion:reduce){.pink-light{animation:none!important;opacity:.22}}
+
+
+/* Letter reveal v2: a dimensional envelope, hinged flap, and paper lifted from its pocket. */
+.letter-opening{width:min(76vw,480px);height:300px;transform:translate(-50%,-46%) scale(.88);opacity:0;perspective:1400px}
+.letter-opening.is-opening{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .28s ease,transform .65s cubic-bezier(.18,.82,.2,1)}
+.opening-envelope{position:absolute;inset:30px 0 20px;border:0;border-radius:9px;overflow:visible;background:linear-gradient(150deg,#ead9c6,#c8aa91 70%,#a98570);box-shadow:0 32px 85px #0009,0 5px 15px #0004,inset 0 2px 2px #fff9}
+.opening-back{position:absolute;inset:0;border-radius:9px;background:linear-gradient(145deg,#f3e5d5,#d2b69e);box-shadow:inset 0 0 0 1px #fff9}
+.opening-paper{position:absolute;z-index:2;left:7%;top:9%;width:86%;height:82%;border-radius:4px 4px 2px 2px;background:linear-gradient(115deg,#fffefa,#f5eee4 65%,#e9dfd2);box-shadow:0 2px 9px #62452e33;transform:translateY(34%);transition:transform 1.25s cubic-bezier(.18,.76,.16,1);display:flex;flex-direction:column;gap:13px;padding:34px 30px 20px}
+.opening-paper:before{content:"";position:absolute;top:17px;left:50%;width:34px;height:2px;transform:translateX(-50%);background:#b99a79;opacity:.55}
+.opening-paper span{display:block;height:2px;border-radius:4px;background:linear-gradient(90deg,#b8a38d66,transparent);width:82%}
+.opening-paper span:nth-child(2){width:68%}.opening-paper span:nth-child(3){width:75%}
+.opening-pocket{position:absolute;z-index:4;inset:0;border-radius:9px;background:linear-gradient(145deg,#d8bda5,#b18d75);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -2px 3px #6c4c3544)}
+.opening-pocket:after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#ffffff22,transparent 55%);clip-path:polygon(0 0,50% 57%,100% 0,50% 100%)}
+.opening-flap{position:absolute;z-index:5;left:0;top:0;width:100%;height:76%;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 90%);background:linear-gradient(155deg,#f0dfce 0%,#c8a58c 90%);filter:drop-shadow(0 6px 7px #5b3b2a55);backface-visibility:visible;transition:transform .9s cubic-bezier(.2,.72,.18,1)}
+.opening-seal{z-index:6;top:42%;width:48px;height:48px;border:2px solid #d9b88e;background:radial-gradient(circle at 32% 25%,#d8a778,#8b5141 76%);font-size:18px;box-shadow:0 3px 14px #51342d77,inset 0 1px 3px #fff7}
+.letter-opening.is-opening .opening-flap{transform:rotateX(180deg);filter:drop-shadow(0 -3px 5px #684c3822)}
+.letter-opening.is-opening .opening-paper{transform:translateY(-24%)}
+.letter-opening.is-opening .opening-seal{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-25deg)}
+.letter-opening.is-releasing{opacity:0;transform:translate(-50%,-59%) scale(1.05);transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:600px){.letter-opening{width:min(84vw,390px);height:255px}.opening-envelope{inset:28px 0 16px}.opening-paper{padding:29px 23px 16px}}
+/* Keep falling petals and pink lights above the stationery paint, but below every letter element. */
+#letterCard>.scene-petal-layer,#letterCard>.scene-glow-layer{position:absolute!important;z-index:1!important;inset:0 auto auto 0!important;width:100%!important;pointer-events:none!important}
+#letterCard>.scene-glow-layer{inset:0!important;height:100%!important}
+#letterCard>.scene-petal-layer .letter-petal,#letterCard>.scene-glow-layer .pink-light{position:absolute;z-index:1!important;pointer-events:none!important}
+#letterCard:after{z-index:0!important;pointer-events:none!important}
+#letterCard>*:not(.scene-petal-layer):not(.scene-glow-layer){position:relative;z-index:2}
