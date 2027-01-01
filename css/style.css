@@ -255,3 +255,8 @@ footer{background:linear-gradient(180deg,transparent,#070a15aa);border-color:#c1
  box-shadow:inset 0 1px 0 #ffffff2e,0 24px 55px #0007,0 0 26px color-mix(in srgb,var(--glow) 24%,transparent)}
 .envelope:hover .env-flap{transform:translateX(-50%) rotate(45deg) translateY(-3px);transition:transform .45s}
 @media(max-width:760px){.envelope .env-top{flex-direction:row}.envelope .env-name{margin-top:25px}}
+
+
+/* Supporting line for the final New Year greeting. */
+.intro-note{max-width:690px;margin:18px auto 0;color:#c7cada;font-size:clamp(14px,1.15vw,16px);line-height:1.9;letter-spacing:.01em;text-shadow:0 0 16px #aebde933}
+@media(max-width:600px){.intro-note{font-size:14px;line-height:1.8;padding:0 6px}}
