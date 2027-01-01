@@ -361,7 +361,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#182443 0%,#0a1020 42%,#0508
  filter:drop-shadow(0 1px 3px #fff7) drop-shadow(0 0 11px #c88be9);
 }
 .tiny-butterfly:before,.tiny-butterfly:after{
- content:"";display:block!important;position:absolute;top:1px;width:17px;height:25px;
+ content:""!important;display:block!important;position:absolute;top:1px;width:17px;height:25px;
  border:1px solid #f3d8ff99;
  background:
  radial-gradient(ellipse at 35% 25%,#fff1ff 0 8%,transparent 10%),
