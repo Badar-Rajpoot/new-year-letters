@@ -40,13 +40,23 @@ async function decrypt(obj,password){const salt=b64(obj.salt),iv=b64(obj.iv),cip
 $('#passwordForm').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#passwordInput').value;$('#passwordError').textContent='Checking…';try{const res=await fetch(`letters/${selected.slug}.json`);if(!res.ok)throw Error('Letter file not found');const obj=await res.json();const text=await decrypt(obj,pw);currentText=text;hide('passwordModal');openLetter(text)}catch(err){$('#passwordError').textContent='That password did not work. Please check it and try again.'}});
 $('#passwordInput').addEventListener('focus',()=>window.launchPasswordFireworks?.(),{once:true});
 function openLetter(text){
+ const card=$('#letterCard'),modal=$('#letterModal');
  $('#letterHeading').textContent=selected.name;
  $('#letterBody').textContent=text;
- $('#letterCard').className='letter-card theme-'+selected.key+' letter-enter';
+ card.className='letter-card theme-'+selected.key+' letter-awaiting';
  $('#letterDecoration').textContent=selected.icon;
  addThemeScene();
  show('letterModal');
  document.body.style.overflow='hidden';
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){card.classList.remove('letter-awaiting');return;}
+ const opening=document.createElement('div');
+ opening.className='letter-opening';
+ opening.setAttribute('aria-hidden','true');
+ opening.innerHTML='<div class="opening-envelope"><div class="opening-paper"></div><div class="opening-flap"></div><div class="opening-seal">✦</div></div>';
+ modal.appendChild(opening);
+ requestAnimationFrame(()=>opening.classList.add('is-opening'));
+ setTimeout(()=>{opening.classList.add('is-releasing')},1050);
+ setTimeout(()=>{opening.remove();card.classList.remove('letter-awaiting');card.classList.add('letter-enter')},2050);
 }
 function addThemeScene(){
  const modal=$('#letterModal'),card=$('#letterCard');
@@ -91,6 +101,17 @@ function addThemeScene(){
    });
   }
   card.appendChild(layer);
+  const glowLayer=document.createElement('div');
+  glowLayer.className='scene-glow-layer';
+  glowLayer.setAttribute('aria-hidden','true');
+  for(let i=0;i<15;i++){
+   add(glowLayer,'pink-light',{
+    '--left':rand(4,96)+'%','--top':rand(4,96)+'%',
+    '--delay':(-rand(0,12))+'s','--duration':rand(8,15)+'s',
+    '--drift':rand(-22,22)+'px','--size':rand(5,11)+'px'
+   });
+  }
+  card.appendChild(glowLayer);
   requestAnimationFrame(()=>{layer.style.height=Math.max(card.scrollHeight,card.clientHeight)+'px';layer.querySelectorAll('.letter-petal').forEach(p=>p.style.setProperty('--fall-distance',(Math.max(card.scrollHeight,card.clientHeight)+60)+'px'))});
  }else{
   const count=selected.key==='nordic'?30:selected.key==='desi'?22:18;
