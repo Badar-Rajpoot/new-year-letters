@@ -158,3 +158,15 @@
 /* Delicate celestial atmosphere for the homepage. */
 .home-firework-glow{position:fixed;z-index:1;pointer-events:none;border-radius:50%;width:260px;height:260px;transform:translate(-50%,-50%);background:radial-gradient(circle,#e8c98a12,transparent 68%);mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){.home-firework-glow{display:none}}
+
+
+/* Warm, visible butterflies and a little more life in Elif's letter. */
+.tiny-butterfly{z-index:2;opacity:.96;filter:drop-shadow(0 0 5px #fff0f8) drop-shadow(0 0 11px #e9a8d8)}
+.tiny-butterfly:before,.tiny-butterfly:after{
+ background:linear-gradient(145deg,#fff0fa 0%,#f6b9df 34%,#d78acb 68%,#aa78c8 100%);
+ box-shadow:0 0 5px #f4c6e8aa;
+}
+.scene-violet{background:radial-gradient(ellipse at 50% 20%,#e8c8f044,transparent 48%),radial-gradient(ellipse at 50% 90%,#b88bd833,transparent 55%)}
+.scene-violet .tiny-butterfly:nth-child(3n):before,.scene-violet .tiny-butterfly:nth-child(3n):after{background:linear-gradient(145deg,#fff1d9,#f4c5a9 45%,#d99ac8)}
+.scene-violet .tiny-butterfly:nth-child(3n+1):before,.scene-violet .tiny-butterfly:nth-child(3n+1):after{background:linear-gradient(145deg,#fff0fc,#efb7e7 45%,#a986df)}
+.scene-violet .tiny-butterfly:nth-child(3n+2):before,.scene-violet .tiny-butterfly:nth-child(3n+2):after{background:linear-gradient(145deg,#f5faff,#b8d8f5 50%,#9d8bd7)}
