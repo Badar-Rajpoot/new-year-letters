@@ -17,16 +17,16 @@ function playEnvelopeEffect(card){
   elif:['❀','✿','❁','❀'],zainab:['✧','❧','·','✦'],asim:['✦','·','✧','✴'],tahir:['smoke','light','smoke','light'],hassan:['❄','✧','❅','·'],umar:['⌁','✒','·','✧'],rabbiya:['✿','❀','✽','❁'],adil:['✦','✹','·','✧'],huzaifa:['●','✦','✧','✿']
  };
  const symbols=effects[card.dataset.person]||['✧'];
- const count=card.dataset.person==='tahir'?15:19;
+ const count=card.dataset.person==='tahir'?18:24;
  for(let i=0;i<count;i++){
   const particle=document.createElement('i');particle.className='hover-particle';
   const kind=symbols[i%symbols.length];
   if(kind==='smoke'||kind==='light')particle.classList.add(kind==='smoke'?'smoke-particle':'light-particle');
   else particle.textContent=kind;
   particle.style.setProperty('--x',(Math.random()*88+6)+'%');
-  particle.style.setProperty('--y',(Math.random()*62+22)+'%');
+  particle.style.setProperty('--y',(Math.random()*88+6)+'%');
   particle.style.setProperty('--delay',(Math.random()*.9)+'s');
-  particle.style.setProperty('--duration',(2.2+Math.random()*2.4)+'s');
+  particle.style.setProperty('--duration',(4.8+Math.random()*2.8)+'s');
   particle.style.setProperty('--drift',(Math.random()*90-45)+'px');
   particle.style.setProperty('--scale',(0.65+Math.random()*.85).toFixed(2));
   layer.appendChild(particle);
