@@ -1,19 +1,14 @@
-let people=[
- {"slug":"elif","name":"Elif","theme":"Violet Serenity","key":"violet","icon":"✿","accent":"#c8a5e8","glow":"#a76de4","song":"Vazgeçtim — Müslüm Gürses","spotify":"https://open.spotify.com/search/M%C3%BCsl%C3%BCm%20G%C3%BCrses%20Vazge%C3%A7tim"},
- {"slug":"zainab","name":"Zainab","theme":"Literary Elegance","key":"literary","icon":"❧","accent":"#d8b78b","glow":"#b88a4e","song":"Iraaday — Rovalio, Abdul Hannan","spotify":"https://open.spotify.com/track/6qrifdo7QINdPQr80IelGi"},
- {"slug":"asim","name":"Asim","theme":"The Vintage Gentleman","key":"vintage","icon":"✦","accent":"#d6b67e","glow":"#c69b54","song":"Daylight — Taylor Swift","spotify":"https://open.spotify.com/track/1fzAuUVbzlhZ1lJAx9PtY6"},
- {"slug":"tahir","name":"Tahir","theme":"Midnight Drive","key":"drive","icon":"⌁","accent":"#b8c4d8","glow":"#748eaf","song":"Kahin Door Jab Din Dhal Jaye — Mukesh","spotify":"https://open.spotify.com/search/Mukesh%20Kahin%20Door%20Jab%20Din%20Dhal%20Jaye"},
- {"slug":"hassan","name":"Hassan","theme":"Nordic Horizons","key":"nordic","icon":"❄","accent":"#a9d6e7","glow":"#69b5d0","song":"Alfaaz (Alan Walker Relight) — Alan Walker, Hamza Malik, Zain Zohaib & James Arthur","spotify":"https://open.spotify.com/search/Alfaaz%20Alan%20Walker%20Relight"},
- {"slug":"umar","name":"Umar","theme":"The Explorer’s Journal","key":"journal","icon":"✒","accent":"#d7bd8b","glow":"#b58a50","song":"Tu Kisi Rail Si — Swanand Kirkire","spotify":"https://open.spotify.com/track/38GXsI5NhQGQnZpibjwXOV"},
- {"slug":"rabbiya","name":"Rabbiya Ji","theme":"Desi Vintage","key":"desi","icon":"❀","accent":"#e0b49a","glow":"#c77f69","song":"Afreen Afreen (Coke Studio Season 9) — Rahat Fateh Ali Khan & Momina Mustehsan","spotify":"https://open.spotify.com/track/7pBcon5GqvUfn58HRfF8wv"},
- {"slug":"adil","name":"Adil","theme":"The Final Chapter","key":"finale","icon":"☄","accent":"#c4b7b1","glow":"#b36d55","song":"The End Of The World — Sienna Spiro","spotify":"https://open.spotify.com/search/Sienna%20Spiro%20The%20End%20Of%20The%20World"},
- {"slug":"huzaifa","name":"Huzaifa","theme":"The Art House","key":"art","icon":"✧","accent":"#e3a9c9","glow":"#cb6fa3","song":"A Sky Full of Stars — Coldplay","spotify":"https://open.spotify.com/track/1SbfNip4BWEnnluxxboZqc"}
+const people=[
+{slug:'elif',name:'Elif',theme:'Violet Serenity',key:'violet',icon:'✿',accent:'#c8a5e8',glow:'#a76de4',song:'Vazgeçtim — Müslüm Gürses',spotify:'https://open.spotify.com/search/M%C3%BCsl%C3%BCm%20G%C3%BCrses%20Vazge%C3%A7tim'},
+{slug:'zainab',name:'Zainab',theme:'Literary Elegance',key:'literary',icon:'❧',accent:'#d8b78b',glow:'#b88a4e',song:'Iraaday — Rovalio, Abdul Hannan',spotify:'https://open.spotify.com/track/6qrifdo7QINdPQr80IelGi'},
+{slug:'asim',name:'Asim',theme:'The Vintage Gentleman',key:'vintage',icon:'✦',accent:'#d6b67e',glow:'#c69b54',song:'Daylight — Taylor Swift',spotify:'https://open.spotify.com/track/1fzAuUVbzlhZ1lJAx9PtY6'},
+{slug:'tahir',name:'Tahir',theme:'Midnight Drive',key:'drive',icon:'⌁',accent:'#b8c4d8',glow:'#748eaf',song:'Kahin Door Jab Din Dhal Jaye — Mukesh',spotify:'https://open.spotify.com/search/Mukesh%20Kahin%20Door%20Jab%20Din%20Dhal%20Jaye'},
+{slug:'hassan',name:'Hassan',theme:'Nordic Horizons',key:'nordic',icon:'❄',accent:'#a9d6e7',glow:'#69b5d0',song:'Alfaaz (Alan Walker Relight) — Alan Walker, Hamza Malik, Zain Zohaib & James Arthur',spotify:'https://open.spotify.com/search/Alfaaz%20Alan%20Walker%20Relight'},
+{slug:'umar',name:'Umar',theme:'The Explorer’s Journal',key:'journal',icon:'✒',accent:'#d7bd8b',glow:'#b58a50',song:'Tu Kisi Rail Si — Swanand Kirkire',spotify:'https://open.spotify.com/track/38GXsI5NhQGQnZpibjwXOV'},
+{slug:'rabbiya',name:'Rabbiya Ji',theme:'Desi Vintage',key:'desi',icon:'❀',accent:'#e0b49a',glow:'#c77f69',song:'Afreen Afreen (Coke Studio Season 9) — Rahat Fateh Ali Khan & Momina Mustehsan',spotify:'https://open.spotify.com/track/7pBcon5GqvUfn58HRfF8wv'},
+{slug:'adil',name:'Adil',theme:'The Final Chapter',key:'finale',icon:'☄',accent:'#c4b7b1',glow:'#b36d55',song:'The End Of The World — Sienna Spiro',spotify:'https://open.spotify.com/search/Sienna%20Spiro%20The%20End%20Of%20The%20World'},
+{slug:'huzaifa',name:'Huzaifa',theme:'The Art House',key:'art',icon:'✧',accent:'#e3a9c9',glow:'#cb6fa3',song:'A Sky Full of Stars — Coldplay',spotify:'https://open.spotify.com/track/1SbfNip4BWEnnluxxboZqc'}
 ];
-async function loadPublishedPeople(){
- try{const response=await fetch('letters/index.json?v='+Date.now(),{cache:'no-store'});if(response.ok){const published=await response.json();if(Array.isArray(published)&&published.length)people=published;}}catch(_){}
- render();
- handleLetterHash();
-}
 const $=s=>document.querySelector(s);let selected=null,currentText='',audioCtx=null,osc=null,gain=null;
 function render(){ $('#gallery').innerHTML=people.map((p,i)=>`<button class="envelope" data-person="${p.slug}" style="--accent:${p.accent};--glow:${p.glow}"><span class="env-flap" aria-hidden="true"></span><span class="hover-effects" aria-hidden="true"></span><div class="env-top"><span class="env-number">NO. 0${i+1}</span><span class="env-icon">${p.icon}</span></div><div class="env-name">${p.name}</div><div class="env-theme">${p.theme}</div><div class="env-open">OPEN ENVELOPE <span aria-hidden="true">↗</span></div></button>`).join('');document.querySelectorAll('[data-person]').forEach(b=>{b.addEventListener('click',()=>choose(b.dataset.person));b.addEventListener('pointerenter',()=>playEnvelopeEffect(b));b.addEventListener('pointerleave',()=>{const layer=b.querySelector('.hover-effects');if(layer)layer.replaceChildren()});});}
 function playEnvelopeEffect(card){
@@ -166,59 +161,8 @@ $('#downloadLetter').onclick=()=>{const html=`<!doctype html><html><head><meta c
 $('#shareLetter').onclick=async()=>{const url=new URL('https://badar-rajpoot.github.io/new-year-letters/');url.hash='letter='+selected.slug;const shareData={title:`A New Year letter for ${selected.name}`,text:`A little New Year letter is waiting for you.`,url:url.href};try{if(navigator.share){await navigator.share(shareData)}else{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}}catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(url.href);$('#shareLetter').textContent='Link copied';setTimeout(()=>$('#shareLetter').textContent='Share on Instagram',1800)}catch(_){$('#shareLetter').textContent='Copy link manually'}}};
 
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function download(name,data,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('#openStudio').onclick=()=>show('studioModal');
-function toBase64Utf8(value){return btoa(unescape(encodeURIComponent(value)))}
-async function githubPut(path,content,token,sha){
- const url='https://api.github.com/repos/Badar-Rajpoot/new-year-letters/contents/'+path;
- const body={message:'Publish new encrypted letter: '+path.split('/').pop(),content:toBase64Utf8(content),branch:'main'};
- if(sha)body.sha=sha;
- const response=await fetch(url,{method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify(body)});
- const data=await response.json();
- if(!response.ok)throw new Error(data.message||'GitHub rejected the publish request.');
- return data;
-}
-$('#studioForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const name=$('#studioName').value.trim(),letterText=$('#studioText').value.trim(),password=$('#studioPassword').value,themeKey=$('#studioTheme').value,token=$('#studioToken').value.trim();
- const status=$('#studioStatus');
- if(password.length<6){status.textContent='Please use a password with at least 6 characters.';return}
- if(!token){status.textContent='Paste a GitHub fine-grained token with Contents: Read and write permission to publish.';return}
- const slug=name.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- if(!slug){status.textContent='Please enter a recipient name using at least one letter or number.';return}
- if(people.some(p=>p.slug===slug)){status.textContent='A letter with this recipient slug already exists. Choose a different name.';return}
- const themeOptions={
-  violet:{theme:'Violet Serenity',icon:'✿',accent:'#c8a5e8',glow:'#a76de4'},
-  literary:{theme:'Literary Elegance',icon:'❧',accent:'#d8b78b',glow:'#b88a4e'},
-  vintage:{theme:'The Vintage Gentleman',icon:'✦',accent:'#d6b67e',glow:'#c69b54'},
-  drive:{theme:'Midnight Drive',icon:'⌁',accent:'#b8c4d8',glow:'#748eaf'},
-  nordic:{theme:'Nordic Horizons',icon:'❄',accent:'#a9d6e7',glow:'#69b5d0'},
-  journal:{theme:'The Explorer’s Journal',icon:'✒',accent:'#d7bd8b',glow:'#b58a50'},
-  desi:{theme:'Desi Vintage',icon:'❀',accent:'#e0b49a',glow:'#c77f69'},
-  finale:{theme:'The Final Chapter',icon:'☄',accent:'#c4b7b1',glow:'#b36d55'},
-  art:{theme:'The Art House',icon:'✧',accent:'#e3a9c9',glow:'#cb6fa3'}
- };
- const theme=themeOptions[themeKey];if(!theme){status.textContent='Please choose a valid theme.';return}
- status.textContent='Encrypting your letter…';
- try{
-  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);
-  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(letterText));
-  const b=x=>btoa(String.fromCharCode(...x));
-  const letterFile={version:1,kdf:'PBKDF2-SHA256',iterations:310000,cipher:'AES-256-GCM',salt:b(salt),iv:b(iv),ciphertext:b(new Uint8Array(encrypted)),recipient:name,theme:theme.theme,themeKey};
-  const newPerson={slug,name,theme:theme.theme,key:themeKey,icon:theme.icon,accent:theme.accent,glow:theme.glow,song:'Choose your song on Spotify',spotify:'https://open.spotify.com/search/'+encodeURIComponent(name)};
-  const list=[...people,newPerson];
-  status.textContent='Publishing encrypted letter to GitHub…';
-  await githubPut('letters/'+slug+'.json',JSON.stringify(letterFile,null,2),token);
-  let manifestSha;
-  const manifestResponse=await fetch('https://api.github.com/repos/Badar-Rajpoot/new-year-letters/contents/letters/index.json',{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'}});
-  if(manifestResponse.ok){const manifestData=await manifestResponse.json();manifestSha=manifestData.sha;}
-  else if(manifestResponse.status!==404)throw new Error('Could not read the published letters list from GitHub.');
-  await githubPut('letters/index.json',JSON.stringify(list,null,2),token,manifestSha);
-  people=list;render();$('#studioToken').value='';$('#studioPassword').value='';status.textContent='Published! The new envelope is now in the gallery. GitHub Pages may take a minute or two to deploy.';
- }catch(error){status.textContent='Publish failed: '+error.message+' Your letter text is still in the form; nothing was cleared.'}
-});
-function handleLetterHash(){if(location.hash.startsWith('#letter=')){const slug=location.hash.slice(8);if(people.some(p=>p.slug===slug)){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}}}
+$('#openStudio').onclick=()=>show('studioModal');$('#studioForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('#studioName').value.trim(),text=$('#studioText').value.trim(),password=$('#studioPassword').value,theme=$('#studioTheme').value;if(password.length<6)return;const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text));const b=x=>btoa(String.fromCharCode(...x));const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const obj={version:1,kdf:'PBKDF2-SHA256',iterations:310000,cipher:'AES-256-GCM',salt:b(salt),iv:b(iv),ciphertext:b(new Uint8Array(ct)),recipient:name,theme,themeKey:theme};download(`${slug||'new-letter'}.json`,JSON.stringify(obj,null,2),'application/json');$('#studioStatus').textContent='Encrypted letter exported. Add this JSON to the letters folder and add its card/entry to js/app.js to publish it.'});
+if(location.hash.startsWith('#letter=')){const slug=location.hash.slice(8);if(people.some(p=>p.slug===slug)){selected=people.find(p=>p.slug===slug);$('#musicSong').textContent=selected.song;$('#spotifyOpen').href=selected.spotify;$('#passwordSpotify').href=selected.spotify;$('#letterSpotify').href=selected.spotify;show('musicModal')}}
 function stars(){
  const canvas=$('#sky'),ctx=canvas.getContext('2d');
  let w=0,h=0,dpr=1,field=[],targetScroll=window.scrollY||0,smoothScroll=targetScroll,raf=0,last=0,shooting=[],nextShot=0;
@@ -292,5 +236,5 @@ function fireworks(){
  }
  addEventListener('resize',resize,{passive:true});resize();if(!reduced)requestAnimationFrame(draw);
 }
-loadPublishedPeople();stars();fireworks();$('#soundToggle').setAttribute('aria-pressed','false');$('#soundToggle').setAttribute('aria-label','Your music will be added soon');$('#soundToggle span').textContent='Music coming soon';
+stars();fireworks();$('#soundToggle').setAttribute('aria-pressed','false');$('#soundToggle').setAttribute('aria-label','Your music will be added soon');$('#soundToggle span').textContent='Music coming soon';
 const resumeAudio=()=>{if(ambientEnabled&&audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})};addEventListener('pointerdown',resumeAudio,{passive:true});addEventListener('keydown',resumeAudio);render();
